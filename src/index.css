@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    --bg-primary: #050d15;
+    --bg-secondary: #0a1520;
+    --bg-card: #0d1b2a;
+    --bg-elevated: #112236;
+    --border: rgba(255, 255, 255, 0.06);
+    --border-focus: rgba(6, 182, 212, 0.5);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-muted: rgba(255, 255, 255, 0.3);
+    --input-bg: #050d15;
+    --input-border: rgba(255, 255, 255, 0.08);
+    --input-placeholder: rgba(255, 255, 255, 0.25);
+    --brand-red: #e63329;
+    --brand-cyan: #06b6d4;
+    --brand-green: #4ade80;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bg-elevated);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-cyan);
+  }
+}
+
+@layer components {
+  /* Card */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  /* Input */
+  .input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .input::placeholder {
+    color: var(--input-placeholder);
+  }
+  .input:focus {
+    border-color: var(--border-focus);
+  }
+
+  /* Boutons */
+  .btn-primary {
+    background: var(--brand-red);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover {
+    background: #cc2d23;
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover {
+    background: var(--bg-card);
+  }
+
+  /* Badges criticite */
+  .badge-critical {
+    background: rgba(230, 51, 41, 0.12);
+    color: #f87171;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-high {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fcd34d;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-normal {
+    background: rgba(6, 182, 212, 0.12);
+    color: #67e8f9;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-excellent {
+    background: rgba(74, 222, 128, 0.12);
+    color: #86efac;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-pending {
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* Text helpers */
+  .text-primary {
+    color: var(--text-primary);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  .text-muted {
+    color: var(--text-muted);
+  }
+}
+
+/* Light mode overrides */
+html.light body {
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 20% 10%,
+      rgba(230, 51, 41, 0.04) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 80%,
+      rgba(6, 182, 212, 0.04) 0%,
+      transparent 60%
+    );
+}
+
+html.dark body {
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 20% 10%,
+      rgba(230, 51, 41, 0.06) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 80%,
+      rgba(6, 182, 212, 0.06) 0%,
+      transparent 60%
+    );
+}
+
+/* Transition fluide lors du changement de thème */
+body {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Light mode — sidebar et topbar clairs */
+html.light .sidebar-aside,
+html.light aside {
+  background: #f0f4f8 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light header {
+  background: rgba(240, 244, 248, 0.97) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .nav-item-label {
+  color: rgba(10, 21, 32, 0.65) !important;
+}
