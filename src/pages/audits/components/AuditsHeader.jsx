@@ -27,6 +27,7 @@ export default function AuditsHeader({ total, isLoading }) {
               fontSize: "14px",
               fontWeight: 700,
               color: "var(--text-primary)",
+              fontFamily: "'Space Grotesk',sans-serif",
             }}
           >
             Audits terrain
@@ -36,6 +37,7 @@ export default function AuditsHeader({ total, isLoading }) {
               fontSize: "10px",
               color: "var(--text-muted)",
               marginTop: "1px",
+              fontFamily: "'Space Grotesk',sans-serif",
             }}
           >
             {isLoading
@@ -44,14 +46,39 @@ export default function AuditsHeader({ total, isLoading }) {
           </div>
         </div>
       </div>
-      <div
-        style={{
-          fontSize: "10px",
-          color: "var(--text-muted)",
-          fontStyle: "italic",
-        }}
-      >
-        Cliquer une ligne pour ouvrir le détail complet
+
+      {/* Légende statuts */}
+      <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+        {[
+          { color: "#6B7280", label: "Brouillon" },
+          { color: "#F59E0B", label: "En cours" },
+          { color: "#A78BFA", label: "Soumis" },
+          { color: "#4ADE80", label: "Validé" },
+          { color: "#E63329", label: "Refusé" },
+        ].map(({ color, label }) => (
+          <div
+            key={label}
+            style={{ display: "flex", alignItems: "center", gap: "5px" }}
+          >
+            <div
+              style={{
+                width: "6px",
+                height: "6px",
+                borderRadius: "50%",
+                background: color,
+              }}
+            />
+            <span
+              style={{
+                fontSize: "10px",
+                color: "var(--text-muted)",
+                fontFamily: "'Space Grotesk',sans-serif",
+              }}
+            >
+              {label}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -31,16 +31,56 @@ export default function AuditDetailPage() {
     staleTime: 10000,
   });
 
+  function invalidateAll() {
+    qc.invalidateQueries(["audit-detail", id]);
+    qc.invalidateQueries(["audits-list"]);
+    qc.invalidateQueries(["dashboard"]);
+  }
+
+  // ── Valider ──
   const validateMutation = useMutation({
     mutationFn: () => auditsApi.validate(id),
     onSuccess: () => {
       notify.success("Audit validé ✓");
-      qc.invalidateQueries(["audit-detail", id]);
-      qc.invalidateQueries(["audits-list"]);
-      qc.invalidateQueries(["dashboard"]);
+      invalidateAll();
     },
     onError: (err) =>
       notify.error(err.response?.data?.message || "Erreur validation"),
+  });
+
+  // ── Refuser — envoie "corrections" comme attendu par le backend ──
+  const rejectMutation = useMutation({
+    mutationFn: (corrections) => auditsApi.reject(id, corrections),
+    onSuccess: () => {
+      notify.success("Audit refusé — technicien notifié");
+      invalidateAll();
+    },
+    onError: (err) =>
+      notify.error(err.response?.data?.message || "Erreur refus"),
+  });
+
+  // ── Supprimer — utilise "remove" (pas "delete") ──
+  const deleteMutation = useMutation({
+    mutationFn: () => auditsApi.remove(id),
+    onSuccess: () => {
+      notify.success("Audit supprimé");
+      qc.invalidateQueries(["audits-list"]);
+      qc.invalidateQueries(["dashboard"]);
+      navigate("/audits");
+    },
+    onError: (err) =>
+      notify.error(err.response?.data?.message || "Erreur suppression"),
+  });
+
+  // ── Réouvrir ──
+  const reopenMutation = useMutation({
+    mutationFn: (reason) => auditsApi.reopen(id, reason),
+    onSuccess: () => {
+      notify.success("Audit réouvert");
+      invalidateAll();
+    },
+    onError: (err) =>
+      notify.error(err.response?.data?.message || "Erreur réouverture"),
   });
 
   if (isLoading) return <LoadingPage />;
@@ -74,8 +114,14 @@ export default function AuditDetailPage() {
       <AuditTopBar
         audit={audit}
         canValidate={canValidate}
-        isValidating={validateMutation.isPending}
         onValidate={() => validateMutation.mutate()}
+        isValidating={validateMutation.isPending}
+        onReject={(corrections) => rejectMutation.mutate(corrections)}
+        isRejecting={rejectMutation.isPending}
+        onDelete={() => deleteMutation.mutate()}
+        isDeleting={deleteMutation.isPending}
+        onReopen={(reason) => reopenMutation.mutate(reason)}
+        isReopening={reopenMutation.isPending}
         onBack={() => navigate("/audits")}
       />
 

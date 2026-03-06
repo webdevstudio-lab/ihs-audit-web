@@ -1,76 +1,63 @@
-// src/pages/audits/components/AuditTopBar.jsx
-import { exportAuditWord } from "../export/exportAuditWord.js";
 import { useState } from "react";
+import AuditActionModal from "./AuditActionModal.jsx";
 
 const STATUS_CFG = {
-  draft: { color: "#6B7280", label: "Brouillon", icon: "…" },
-  in_progress: { color: "#F59E0B", label: "En cours", icon: "⟳" },
-  submitted: { color: "#A78BFA", label: "Soumis", icon: "📋" },
-  validated: { color: "#4ADE80", label: "Validé", icon: "✓" },
+  draft: { color: "#6B7280", label: "Brouillon", bg: "#6B728018" },
+  in_progress: { color: "#F59E0B", label: "En cours", bg: "#F59E0B18" },
+  submitted: { color: "#A78BFA", label: "Soumis", bg: "#A78BFA18" },
+  validated: { color: "#4ADE80", label: "Validé", bg: "#4ADE8018" },
+  rejected: { color: "#E63329", label: "Refusé", bg: "#E6332918" },
 };
-const CRIT_CFG = {
-  excellent: { color: "#06B6D4", label: "Excellent" },
-  normal: { color: "#4ADE80", label: "Normal" },
-  elevated: { color: "#F59E0B", label: "Modéré" },
-  high: { color: "#F97316", label: "Élevé" },
-  critical: { color: "#E63329", label: "Critique" },
-  unknown: { color: "#6B7280", label: "—" },
-};
-const ZONE_LABELS = {
-  lagune1: "Grand Abidjan",
-  lagune2: "Lagune 2",
-  south: "Zone Sud",
-  east: "Zone Est",
-  west: "Zone Ouest",
-  center: "Zone Centre",
-  north: "Zone Nord",
-};
-function fmtDate(d) {
-  if (!d) return "—";
-  return new Date(d).toLocaleDateString("fr-FR", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
 
 export default function AuditTopBar({
   audit,
-  canValidate,
-  isValidating,
-  onValidate,
   onBack,
+  onValidate,
+  isValidating,
+  onReject,
+  isRejecting,
+  onDelete,
+  isDeleting,
+  onReopen,
+  isReopening,
 }) {
-  const [exporting, setExporting] = useState(false);
+  const [modal, setModal] = useState(null); // "reject" | "delete" | "reopen"
   const st = STATUS_CFG[audit.status] || STATUS_CFG.draft;
-  const crit = CRIT_CFG[audit.criticalityLevel] || CRIT_CFG.unknown;
+  const isAdmin = true; // déjà filtré par le parent
 
-  async function handleExport() {
-    setExporting(true);
-    try {
-      await exportAuditWord(audit);
-    } catch (e) {
-      console.error("Export échoué :", e);
-    } finally {
-      setExporting(false);
+  function handleModalConfirm(value) {
+    if (modal === "reject") {
+      onReject(value);
+      setModal(null);
+    }
+    if (modal === "delete") {
+      onDelete(value);
+      setModal(null);
+    }
+    if (modal === "reopen") {
+      onReopen(value);
+      setModal(null);
     }
   }
 
+  const isPending = isRejecting || isDeleting || isReopening;
+
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "0 24px",
-        height: "54px",
-        flexShrink: 0,
-        borderBottom: "1px solid var(--border)",
-        background: "var(--bg-card)",
-      }}
-    >
-      {/* Gauche */}
-      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+    <>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "14px",
+          padding: "0 24px",
+          height: "56px",
+          flexShrink: 0,
+          borderBottom: "1px solid var(--border)",
+          background: "var(--bg-card)",
+          fontFamily: "'Space Grotesk',sans-serif",
+        }}
+      >
+        {/* Retour */}
         <button
           onClick={onBack}
           style={{
@@ -78,191 +65,203 @@ export default function AuditTopBar({
             alignItems: "center",
             gap: "6px",
             background: "none",
-            border: "1px solid var(--border)",
-            borderRadius: "3px",
-            padding: "5px 12px",
+            border: "none",
             cursor: "pointer",
-            color: "var(--text-secondary)",
-            fontSize: "11px",
+            color: "var(--text-muted)",
+            fontSize: "12px",
+            padding: "4px 0",
             fontFamily: "'Space Grotesk',sans-serif",
-            transition: "border-color 0.15s",
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.borderColor = "#E63329")}
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.borderColor = "var(--border)")
-          }
         >
           ← Retour
         </button>
+
         <div
           style={{ width: "1px", height: "20px", background: "var(--border)" }}
         />
-        <div>
-          <div
-            style={{
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "var(--text-primary)",
-            }}
-          >
-            {audit.site?.name || "—"}
+
+        {/* Site info */}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span
+              style={{
+                fontSize: "14px",
+                fontWeight: 700,
+                color: "var(--text-primary)",
+              }}
+            >
+              {audit.site?.name || "—"}
+            </span>
+            <span
+              style={{
+                fontSize: "9px",
+                fontWeight: 700,
+                padding: "2px 8px",
+                borderRadius: "3px",
+                textTransform: "uppercase",
+                color: st.color,
+                background: st.bg,
+                border: `1px solid ${st.color}30`,
+              }}
+            >
+              {st.label}
+            </span>
+            {audit.corrections && audit.status === "in_progress" && (
+              <span
+                style={{
+                  fontSize: "9px",
+                  padding: "2px 8px",
+                  borderRadius: "3px",
+                  background: "#F59E0B18",
+                  color: "#F59E0B",
+                  border: "1px solid #F59E0B30",
+                  fontWeight: 700,
+                }}
+              >
+                ⚠ CORRECTIONS REQUISES
+              </span>
+            )}
           </div>
           <div
             style={{
-              fontSize: "9px",
+              fontSize: "10px",
               color: "var(--text-muted)",
               marginTop: "1px",
             }}
           >
-            {audit.site?.code} ·{" "}
-            {ZONE_LABELS[audit.site?.zone] || audit.site?.zone || "—"}
+            {audit.site?.code} · {audit.technician?.name} ·{" "}
+            {audit.technician?.techCode}
           </div>
+        </div>
+
+        {/* Actions */}
+        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+          {/* Valider — uniquement si soumis */}
+          {audit.status === "submitted" && (
+            <button
+              onClick={onValidate}
+              disabled={isValidating}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "7px",
+                padding: "8px 16px",
+                borderRadius: "8px",
+                border: "none",
+                background: "#4ADE80",
+                color: "#0a1a0a",
+                cursor: "pointer",
+                fontSize: "12px",
+                fontWeight: 700,
+                fontFamily: "'Space Grotesk',sans-serif",
+                opacity: isValidating ? 0.7 : 1,
+              }}
+            >
+              {isValidating ? <Spinner color="#0a1a0a" /> : "✓"}
+              Valider
+            </button>
+          )}
+
+          {/* Refuser — uniquement si soumis */}
+          {audit.status === "submitted" && (
+            <button
+              onClick={() => setModal("reject")}
+              disabled={isPending}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "7px",
+                padding: "8px 16px",
+                borderRadius: "8px",
+                border: "1px solid #F59E0B40",
+                background: "#F59E0B15",
+                color: "#F59E0B",
+                cursor: "pointer",
+                fontSize: "12px",
+                fontWeight: 700,
+                fontFamily: "'Space Grotesk',sans-serif",
+              }}
+            >
+              ✕ Refuser
+            </button>
+          )}
+
+          {/* Réouvrir — uniquement si validé */}
+          {audit.status === "validated" && (
+            <button
+              onClick={() => setModal("reopen")}
+              disabled={isPending}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "7px",
+                padding: "8px 16px",
+                borderRadius: "8px",
+                border: "1px solid #6366F140",
+                background: "#6366F115",
+                color: "#6366F1",
+                cursor: "pointer",
+                fontSize: "12px",
+                fontWeight: 700,
+                fontFamily: "'Space Grotesk',sans-serif",
+              }}
+            >
+              ↩ Réouvrir
+            </button>
+          )}
+
+          {/* Supprimer — toujours disponible pour admin */}
+          <button
+            onClick={() => setModal("delete")}
+            disabled={isPending}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "7px",
+              padding: "8px 14px",
+              borderRadius: "8px",
+              border: "1px solid var(--border)",
+              background: "var(--bg-elevated)",
+              color: "var(--text-muted)",
+              cursor: "pointer",
+              fontSize: "12px",
+              fontWeight: 600,
+              fontFamily: "'Space Grotesk',sans-serif",
+            }}
+          >
+            🗑
+          </button>
         </div>
       </div>
 
-      {/* Droite */}
-      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-        {/* Statut */}
-        <span
-          style={{
-            fontSize: "10px",
-            fontWeight: 700,
-            padding: "4px 10px",
-            borderRadius: "3px",
-            textTransform: "uppercase",
-            color: st.color,
-            background: `${st.color}18`,
-            border: `1px solid ${st.color}30`,
-          }}
-        >
-          {st.icon} {st.label}
-        </span>
-
-        {/* Criticité */}
-        <span
-          style={{
-            fontSize: "10px",
-            fontWeight: 700,
-            padding: "4px 10px",
-            borderRadius: "3px",
-            textTransform: "uppercase",
-            color: crit.color,
-            background: `${crit.color}18`,
-            border: `1px solid ${crit.color}30`,
-          }}
-        >
-          {crit.label}
-        </span>
-
-        {/* Réouvert */}
-        {audit.isReopened && (
-          <span
-            style={{
-              fontSize: "9px",
-              fontWeight: 700,
-              padding: "4px 8px",
-              borderRadius: "3px",
-              color: "#F59E0B",
-              background: "rgba(245,158,11,0.1)",
-              border: "1px solid rgba(245,158,11,0.3)",
-            }}
-          >
-            🔄 Réouvert
-          </span>
-        )}
-
-        <div
-          style={{ width: "1px", height: "20px", background: "var(--border)" }}
+      {/* Modal */}
+      {modal && (
+        <AuditActionModal
+          type={modal}
+          onConfirm={handleModalConfirm}
+          onClose={() => setModal(null)}
+          isLoading={isPending}
         />
+      )}
+    </>
+  );
+}
 
-        {/* Export Word */}
-        <button
-          onClick={handleExport}
-          disabled={exporting}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            padding: "6px 14px",
-            borderRadius: "3px",
-            border: "1px solid var(--border)",
-            background: "var(--bg-elevated)",
-            color: "var(--text-secondary)",
-            fontSize: "11px",
-            fontWeight: 600,
-            cursor: exporting ? "not-allowed" : "pointer",
-            fontFamily: "'Space Grotesk',sans-serif",
-            opacity: exporting ? 0.6 : 1,
-            transition: "all 0.15s",
-          }}
-          onMouseEnter={(e) => {
-            if (!exporting) {
-              e.currentTarget.style.borderColor = "#A78BFA";
-              e.currentTarget.style.color = "#A78BFA";
-            }
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = "var(--border)";
-            e.currentTarget.style.color = "var(--text-secondary)";
-          }}
-        >
-          {exporting ? "⏳ Export…" : "📄 Exporter Word"}
-        </button>
-
-        {/* Valider */}
-        {canValidate && (
-          <button
-            onClick={onValidate}
-            disabled={isValidating}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "6px 18px",
-              borderRadius: "4px",
-              border: "none",
-              background: isValidating ? "rgba(74,222,128,0.4)" : "#4ADE80",
-              color: "#0A1520",
-              fontSize: "11px",
-              fontWeight: 700,
-              cursor: isValidating ? "not-allowed" : "pointer",
-              fontFamily: "'Space Grotesk',sans-serif",
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              if (!isValidating) e.currentTarget.style.background = "#22C55E";
-            }}
-            onMouseLeave={(e) => {
-              if (!isValidating) e.currentTarget.style.background = "#4ADE80";
-            }}
-          >
-            {isValidating ? "⏳ Validation…" : "✓ Valider"}
-          </button>
-        )}
-
-        {/* Déjà validé */}
-        {audit.status === "validated" && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "4px 12px",
-              borderRadius: "3px",
-              background: "rgba(74,222,128,0.08)",
-              border: "1px solid rgba(74,222,128,0.25)",
-            }}
-          >
-            <span style={{ fontSize: "11px" }}>✓</span>
-            <span
-              style={{ fontSize: "10px", color: "#4ADE80", fontWeight: 600 }}
-            >
-              Validé le {fmtDate(audit.validatedAt)}
-              {audit.validatedBy?.name ? ` · ${audit.validatedBy.name}` : ""}
-            </span>
-          </div>
-        )}
-      </div>
-    </div>
+function Spinner({ color = "#fff" }) {
+  return (
+    <>
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+      <span
+        style={{
+          width: "11px",
+          height: "11px",
+          border: `2px solid ${color}40`,
+          borderTop: `2px solid ${color}`,
+          borderRadius: "50%",
+          display: "inline-block",
+          animation: "spin 0.7s linear infinite",
+        }}
+      />
+    </>
   );
 }
