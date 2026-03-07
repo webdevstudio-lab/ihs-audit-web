@@ -1,20 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { usersApi } from "../../../api/users.api.js";
 import { notify } from "../../../utils/toast.jsx";
 import { X, User, Phone, MapPin, Save } from "lucide-react";
 
-const ZONES = [
-  { value: "lagune1", label: "Lagune 1 — Abidjan Est" },
-  { value: "lagune2", label: "Lagune 2 — Abidjan Ouest" },
-  { value: "south", label: "Zone Sud" },
-  { value: "east", label: "Zone Est" },
-  { value: "west", label: "Zone Ouest" },
-  { value: "center", label: "Zone Centre" },
-  { value: "north", label: "Zone Nord" },
+const ZONE_KEYS = [
+  "lagune1",
+  "lagune2",
+  "south",
+  "east",
+  "west",
+  "center",
+  "north",
 ];
 
 export default function TechnicianModal({ tech, onClose }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const isEdit = !!tech;
 
@@ -44,24 +46,28 @@ export default function TechnicianModal({ tech, onClose }) {
     onSuccess: () => {
       qc.invalidateQueries(["technicians-list"]);
       qc.invalidateQueries(["next-tech-code"]);
-      notify.success(isEdit ? "Technicien mis à jour" : "Technicien créé");
+      notify.success(
+        isEdit
+          ? t("technicians.modal.successUpdate")
+          : t("technicians.modal.successCreate"),
+      );
       onClose();
     },
     onError: (err) => {
-      const msg = err.response?.data?.message || "Erreur lors de la création";
-      notify.error(msg);
-      console.error("Backend error:", err.response?.data);
+      notify.error(
+        err.response?.data?.message || t("technicians.modal.errorCreate"),
+      );
     },
   });
 
   function handleSubmit(e) {
     e.preventDefault();
     if (!form.name || form.name.length < 2) {
-      notify.error("Le nom est obligatoire (min 2 caractères)");
+      notify.error(t("technicians.modal.errorName"));
       return;
     }
     if (!isEdit && !techCode) {
-      notify.error("Code technicien non disponible, réessayez");
+      notify.error(t("technicians.modal.errorCode"));
       return;
     }
 
@@ -73,7 +79,7 @@ export default function TechnicianModal({ tech, onClose }) {
         }
       : {
           name: form.name,
-          techCode: techCode,
+          techCode,
           phone: form.phone || undefined,
           zone: form.zone || undefined,
         };
@@ -108,7 +114,6 @@ export default function TechnicianModal({ tech, onClose }) {
           overflow: "hidden",
         }}
       >
-        {/* Ligne rouge haut */}
         <div
           style={{
             position: "absolute",
@@ -140,7 +145,9 @@ export default function TechnicianModal({ tech, onClose }) {
                 margin: 0,
               }}
             >
-              {isEdit ? "Modifier le technicien" : "Nouveau technicien"}
+              {isEdit
+                ? t("technicians.modal.editTitle")
+                : t("technicians.modal.createTitle")}
             </h2>
             <p
               style={{
@@ -150,10 +157,10 @@ export default function TechnicianModal({ tech, onClose }) {
               }}
             >
               {isEdit
-                ? `Modification de ${tech.name}`
+                ? t("technicians.modal.editSubtitle", { name: tech.name })
                 : loadingCode
-                  ? "Génération du code..."
-                  : `Code attribué automatiquement : `}
+                  ? t("technicians.modal.generatingCode")
+                  : t("technicians.modal.autoCode")}
               {!isEdit && !loadingCode && (
                 <span
                   style={{
@@ -164,6 +171,7 @@ export default function TechnicianModal({ tech, onClose }) {
                     padding: "1px 6px",
                     borderRadius: "3px",
                     border: "1px solid rgba(6,182,212,0.2)",
+                    marginLeft: "4px",
                   }}
                 >
                   {techCode}
@@ -181,7 +189,6 @@ export default function TechnicianModal({ tech, onClose }) {
               display: "flex",
               padding: "4px",
               borderRadius: "4px",
-              transition: "color 0.2s",
             }}
             onMouseEnter={(e) =>
               (e.currentTarget.style.color = "var(--text-primary)")
@@ -199,14 +206,13 @@ export default function TechnicianModal({ tech, onClose }) {
           <div
             style={{ display: "flex", flexDirection: "column", gap: "16px" }}
           >
-            {/* Nom */}
             <div>
               <label style={labelStyle}>
-                <User size={12} /> Nom complet *
+                <User size={12} /> {t("technicians.modal.nameLabel")}
               </label>
               <input
                 type="text"
-                placeholder="Ex: Kofi Diallo"
+                placeholder={t("technicians.modal.namePlaceholder")}
                 value={form.name}
                 onChange={(e) => update("name", e.target.value)}
                 style={inputStyle}
@@ -216,15 +222,13 @@ export default function TechnicianModal({ tech, onClose }) {
                 }
               />
             </div>
-
-            {/* Téléphone */}
             <div>
               <label style={labelStyle}>
-                <Phone size={12} /> Téléphone
+                <Phone size={12} /> {t("technicians.modal.phoneLabel")}
               </label>
               <input
                 type="tel"
-                placeholder="+225 07 00 00 00 00"
+                placeholder={t("technicians.modal.phonePlaceholder")}
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value)}
                 style={inputStyle}
@@ -234,11 +238,9 @@ export default function TechnicianModal({ tech, onClose }) {
                 }
               />
             </div>
-
-            {/* Zone */}
             <div>
               <label style={labelStyle}>
-                <MapPin size={12} /> Zone d'intervention
+                <MapPin size={12} /> {t("technicians.modal.zoneLabel")}
               </label>
               <select
                 value={form.zone}
@@ -249,17 +251,16 @@ export default function TechnicianModal({ tech, onClose }) {
                   (e.target.style.borderColor = "var(--input-border)")
                 }
               >
-                <option value="">Sélectionner une zone</option>
-                {ZONES.map((z) => (
-                  <option key={z.value} value={z.value}>
-                    {z.label}
+                <option value="">{t("technicians.modal.zoneSelect")}</option>
+                {ZONE_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {t(`technicians.zones.${key}`)}
                   </option>
                 ))}
               </select>
             </div>
           </div>
 
-          {/* Footer */}
           <div
             style={{
               display: "flex",
@@ -285,7 +286,7 @@ export default function TechnicianModal({ tech, onClose }) {
                 fontFamily: "'Space Grotesk',sans-serif",
               }}
             >
-              Annuler
+              {t("technicians.modal.cancel")}
             </button>
             <button
               type="submit"
@@ -311,10 +312,10 @@ export default function TechnicianModal({ tech, onClose }) {
             >
               <Save size={13} />
               {mutation.isPending
-                ? "Enregistrement..."
+                ? t("technicians.modal.saving")
                 : isEdit
-                  ? "Mettre à jour"
-                  : "Créer le technicien"}
+                  ? t("technicians.modal.update")
+                  : t("technicians.modal.create")}
             </button>
           </div>
         </form>
@@ -334,7 +335,6 @@ const labelStyle = {
   letterSpacing: "0.08em",
   marginBottom: "6px",
 };
-
 const inputStyle = {
   width: "100%",
   background: "var(--input-bg)",

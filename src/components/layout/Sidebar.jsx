@@ -1,177 +1,116 @@
-import { NavLink, useNavigate } from "react-router-dom";
-import { useAuthStore } from "../../store/auth.store.js";
-import { useUiStore } from "../../store/ui.store.js";
-import { authApi } from "../../api/auth.api.js";
-import { notify } from "../../utils/toast.jsx";
+import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useUiStore } from "../../../store/ui.store.js";
 import {
   LayoutDashboard,
   MapPin,
-  Users,
   ClipboardList,
+  Users,
   BarChart3,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  Shield,
-  Zap,
 } from "lucide-react";
 
-const NAV = [
-  { to: "/", icon: LayoutDashboard, label: "Dashboard", end: true },
-  { to: "/sites", icon: MapPin, label: "Sites" },
-  { to: "/audits", icon: ClipboardList, label: "Audits" },
-  { to: "/technicians", icon: Users, label: "Techniciens" },
-  { to: "/stats", icon: BarChart3, label: "Statistiques" },
-];
+export default function SidebarNav() {
+  const { t } = useTranslation();
+  const { sidebarOpen } = useUiStore();
 
-export default function Sidebar() {
-  const { user, refreshToken, logout } = useAuthStore();
-  const { sidebarOpen, toggleSidebar } = useUiStore();
-  const navigate = useNavigate();
-
-  async function handleLogout() {
-    try {
-      await authApi.logout(refreshToken);
-    } catch {}
-    logout();
-    notify.info("Deconnexion reussie");
-    navigate("/login");
-  }
+  const NAV_ITEMS = [
+    { to: "/", icon: LayoutDashboard, label: t("nav.dashboard"), end: true },
+    { to: "/sites", icon: MapPin, label: t("nav.sites"), end: false },
+    { to: "/audits", icon: ClipboardList, label: t("nav.audits"), end: false },
+    {
+      to: "/technicians",
+      icon: Users,
+      label: t("nav.technicians"),
+      end: false,
+    },
+    { to: "/stats", icon: BarChart3, label: t("nav.stats"), end: false },
+  ];
 
   return (
-    <aside
-      className={`
-      relative flex flex-col h-screen bg-navy-900 border-r border-white/5
-      transition-all duration-300 ease-in-out flex-shrink-0
-      ${sidebarOpen ? "w-56" : "w-16"}
-    `}
+    <nav
+      style={{
+        padding: "14px 10px 8px",
+        borderBottom: "1px solid var(--border)",
+      }}
     >
-      {/* Ligne rouge IPT en haut */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-brand-red" />
-
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-4 py-5 border-b border-white/5">
+      {sidebarOpen && (
         <div
-          className="w-8 h-8 rounded-lg bg-brand-red/20 border border-brand-red/30
-                        flex items-center justify-center flex-shrink-0"
+          style={{
+            fontSize: "9px",
+            fontWeight: 700,
+            color: "var(--text-muted)",
+            textTransform: "uppercase",
+            letterSpacing: "2px",
+            marginBottom: "10px",
+            paddingLeft: "4px",
+          }}
         >
-          <Zap size={16} className="text-brand-red" />
+          {t("nav.label")}
         </div>
-        {sidebarOpen && (
-          <div className="overflow-hidden">
-            <p className="text-xs font-display font-bold text-white tracking-widest uppercase">
-              IPT
-            </p>
-            <p className="text-[10px] text-white/40 tracking-wider uppercase">
-              PowerTech
-            </p>
-          </div>
-        )}
-      </div>
+      )}
 
-      {/* Navigation */}
-      <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
-        {NAV.map(({ to, icon: Icon, label, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            className={({ isActive }) => `
-              flex items-center gap-3 px-3 py-2.5 rounded-lg
-              transition-all duration-200 group relative
-              ${
-                isActive
-                  ? "bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/20"
-                  : "text-white/50 hover:text-white hover:bg-white/5"
-              }
-            `}
-          >
-            {({ isActive }) => (
-              <>
-                {/* Indicateur actif */}
-                {isActive && (
-                  <div
-                    className="absolute left-0 top-1/2 -translate-y-1/2
-                                  w-0.5 h-5 bg-brand-cyan rounded-r-full"
-                  />
-                )}
-
-                <Icon size={18} className="flex-shrink-0" />
-
-                {sidebarOpen && (
-                  <span className="text-sm font-medium truncate">{label}</span>
-                )}
-
-                {/* Tooltip si sidebar fermee */}
-                {!sidebarOpen && (
-                  <div
-                    className="absolute left-full ml-2 px-2 py-1 bg-navy-800
-                                  border border-white/10 rounded-lg text-xs text-white
-                                  whitespace-nowrap opacity-0 group-hover:opacity-100
-                                  transition-opacity pointer-events-none z-50"
-                  >
-                    {label}
-                  </div>
-                )}
-              </>
-            )}
-          </NavLink>
-        ))}
-      </nav>
-
-      {/* Profil utilisateur */}
-      <div className="border-t border-white/5 p-3">
-        {sidebarOpen ? (
-          <div className="flex items-center gap-3 px-2 py-2">
-            <div
-              className="w-8 h-8 rounded-full bg-brand-red/20 border border-brand-red/30
-                            flex items-center justify-center flex-shrink-0"
-            >
-              <span className="text-xs font-bold text-brand-red">
-                {user?.name?.charAt(0).toUpperCase()}
-              </span>
-            </div>
-            <div className="flex-1 overflow-hidden">
-              <p className="text-xs font-medium text-white truncate">
-                {user?.name}
-              </p>
-              <p className="text-[10px] text-white/40 capitalize">
-                {user?.role}
-              </p>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="p-1.5 rounded-lg text-white/30 hover:text-red-400
-                         hover:bg-red-400/10 transition-colors"
-              title="Deconnexion"
-            >
-              <LogOut size={14} />
-            </button>
-          </div>
-        ) : (
-          <button
-            onClick={handleLogout}
-            className="w-full flex justify-center p-2 rounded-lg
-                       text-white/30 hover:text-red-400 hover:bg-red-400/10
-                       transition-colors"
-            title="Deconnexion"
-          >
-            <LogOut size={16} />
-          </button>
-        )}
-      </div>
-
-      {/* Bouton toggle */}
-      <button
-        onClick={toggleSidebar}
-        className="absolute -right-3 top-20 w-6 h-6 bg-navy-800
-                   border border-white/10 rounded-full
-                   flex items-center justify-center
-                   text-white/50 hover:text-white
-                   transition-colors z-10"
-      >
-        {sidebarOpen ? <ChevronLeft size={12} /> : <ChevronRight size={12} />}
-      </button>
-    </aside>
+      {NAV_ITEMS.map(({ to, icon: Icon, label, end }) => (
+        <NavLink
+          key={to}
+          to={to}
+          end={end}
+          title={!sidebarOpen ? label : ""}
+          style={({ isActive }) => ({
+            display: "flex",
+            alignItems: "center",
+            gap: sidebarOpen ? "10px" : "0",
+            justifyContent: sidebarOpen ? "flex-start" : "center",
+            padding: "8px",
+            borderRadius: "3px",
+            textDecoration: "none",
+            marginBottom: "2px",
+            position: "relative",
+            transition: "all 0.15s",
+            background: isActive ? "var(--nav-active-bg)" : "transparent",
+            border: isActive
+              ? "1px solid var(--nav-active-border)"
+              : "1px solid transparent",
+          })}
+        >
+          {({ isActive }) => (
+            <>
+              {isActive && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "-1px",
+                    top: 0,
+                    bottom: 0,
+                    width: "2px",
+                    background: "#E63329",
+                    borderRadius: "1px",
+                  }}
+                />
+              )}
+              <Icon
+                size={17}
+                strokeWidth={1.8}
+                color={isActive ? "#E63329" : "var(--nav-text)"}
+                style={{ flexShrink: 0 }}
+              />
+              {sidebarOpen && (
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: isActive ? 600 : 400,
+                    color: isActive
+                      ? "var(--nav-text-active)"
+                      : "var(--nav-text)",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {label}
+                </span>
+              )}
+            </>
+          )}
+        </NavLink>
+      ))}
+    </nav>
   );
 }

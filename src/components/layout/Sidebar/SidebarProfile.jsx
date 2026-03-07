@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuthStore } from "../../../store/auth.store.js";
 import { useUiStore } from "../../../store/ui.store.js";
 import { authApi } from "../../../api/auth.api.js";
@@ -6,6 +7,7 @@ import { notify } from "../../../utils/toast.jsx";
 import { LogOut } from "lucide-react";
 
 export default function SidebarProfile() {
+  const { t } = useTranslation();
   const { user, refreshToken, logout } = useAuthStore();
   const { sidebarOpen } = useUiStore();
   const navigate = useNavigate();
@@ -15,7 +17,7 @@ export default function SidebarProfile() {
       await authApi.logout(refreshToken);
     } catch {}
     logout();
-    notify.info("Déconnexion réussie");
+    notify.info(t("profile.logoutSuccess"));
     navigate("/login");
   }
 
@@ -54,6 +56,7 @@ export default function SidebarProfile() {
           (e.currentTarget.style.borderColor = "var(--border)")
         }
       >
+        {/* Avatar */}
         <div
           style={{
             width: "28px",
@@ -100,6 +103,7 @@ export default function SidebarProfile() {
 
             <button
               onClick={handleLogout}
+              title={t("profile.logout")}
               style={{
                 background: "none",
                 border: "none",
@@ -123,6 +127,35 @@ export default function SidebarProfile() {
               <LogOut size={14} strokeWidth={1.8} />
             </button>
           </>
+        )}
+
+        {/* Mode sidebar fermée : bouton logout seul */}
+        {!sidebarOpen && (
+          <button
+            onClick={handleLogout}
+            title={t("profile.logout")}
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              color: "var(--text-muted)",
+              padding: "4px",
+              display: "flex",
+              alignItems: "center",
+              borderRadius: "3px",
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = "#E63329";
+              e.currentTarget.style.background = "rgba(230,51,41,0.1)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = "var(--text-muted)";
+              e.currentTarget.style.background = "none";
+            }}
+          >
+            <LogOut size={14} strokeWidth={1.8} />
+          </button>
         )}
       </div>
     </div>

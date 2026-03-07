@@ -1,14 +1,5 @@
+import { useTranslation } from "react-i18next";
 import { Eye, ToggleLeft, ToggleRight, KeyRound, Edit2 } from "lucide-react";
-
-const ZONES_LABEL = {
-  lagune1: "Lagune 1",
-  lagune2: "Lagune 2",
-  south: "Zone Sud",
-  east: "Zone Est",
-  west: "Zone Ouest",
-  center: "Zone Centre",
-  north: "Zone Nord",
-};
 
 export default function TechnicianRow({
   tech,
@@ -17,6 +8,7 @@ export default function TechnicianRow({
   onEdit,
   onCode,
 }) {
+  const { t } = useTranslation();
   const isActive = tech.isActive;
   const initials =
     tech.name
@@ -37,7 +29,6 @@ export default function TechnicianRow({
       }
       onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
     >
-      {/* Technicien */}
       <td style={{ padding: "12px 16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div
@@ -68,13 +59,13 @@ export default function TechnicianRow({
               {tech.name}
             </div>
             <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>
-              Créé le {new Date(tech.createdAt).toLocaleDateString("fr-FR")}
+              {t("technicians.createdOn")}{" "}
+              {new Date(tech.createdAt).toLocaleDateString()}
             </div>
           </div>
         </div>
       </td>
 
-      {/* Code */}
       <td style={{ padding: "12px 16px" }}>
         <span
           style={{
@@ -92,14 +83,12 @@ export default function TechnicianRow({
         </span>
       </td>
 
-      {/* Téléphone */}
       <td style={{ padding: "12px 16px" }}>
         <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>
           {tech.phone || "—"}
         </span>
       </td>
 
-      {/* Zone */}
       <td style={{ padding: "12px 16px" }}>
         <span
           style={{
@@ -111,11 +100,14 @@ export default function TechnicianRow({
             borderRadius: "3px",
           }}
         >
-          {ZONES_LABEL[tech.zone] || tech.zone || "Non assigné"}
+          {t(`technicians.zones.${tech.zone}Short`, {
+            defaultValue: t(`technicians.zones.${tech.zone}`, {
+              defaultValue: tech.zone || t("technicians.zones.unassigned"),
+            }),
+          })}
         </span>
       </td>
 
-      {/* Audits */}
       <td style={{ padding: "12px 16px", textAlign: "center" }}>
         <span
           style={{
@@ -131,7 +123,6 @@ export default function TechnicianRow({
         </span>
       </td>
 
-      {/* Statut */}
       <td style={{ padding: "12px 16px" }}>
         <span
           style={{
@@ -148,28 +139,39 @@ export default function TechnicianRow({
             border: `1px solid ${isActive ? "rgba(74,222,128,0.2)" : "rgba(245,158,11,0.2)"}`,
           }}
         >
-          {isActive ? "● Actif" : "○ Inactif"}
+          {isActive
+            ? t("technicians.status.active")
+            : t("technicians.status.inactive")}
         </span>
       </td>
 
-      {/* Actions */}
       <td style={{ padding: "12px 16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-          <Btn title="Voir détail" onClick={() => onView(tech)}>
+          <Btn
+            title={t("technicians.actions.view")}
+            onClick={() => onView(tech)}
+          >
             <Eye size={13} />
           </Btn>
-          <Btn title="Modifier" onClick={() => onEdit(tech)}>
+          <Btn
+            title={t("technicians.actions.edit")}
+            onClick={() => onEdit(tech)}
+          >
             <Edit2 size={13} />
           </Btn>
           <Btn
-            title="Code d'accès"
+            title={t("technicians.actions.code")}
             onClick={() => onCode(tech)}
             color="#06B6D4"
           >
             <KeyRound size={13} />
           </Btn>
           <Btn
-            title={isActive ? "Désactiver" : "Activer"}
+            title={
+              isActive
+                ? t("technicians.actions.deactivate")
+                : t("technicians.actions.activate")
+            }
             onClick={() => onToggle(tech)}
             color={isActive ? "#F59E0B" : "#4ADE80"}
           >

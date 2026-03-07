@@ -11,4 +11,6 @@ export const auditsApi = {
     api.post(`/audits/${id}/submit`, { technicianNotes: notes }),
   reopen: (id, reason) => api.post(`/audits/${id}/reopen`, { reason }),
   score: (id) => api.post(`/audits/${id}/score`),
+  exportWord: (id) =>
+    api.get(`/audits/${id}/export/word`, { responseType: "blob" }),
 };

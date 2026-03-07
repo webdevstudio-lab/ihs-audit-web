@@ -1,30 +1,4 @@
-import { useRef, useEffect } from "react";
-
-const CLIENT_COLORS = {
-  MTN: "#FFCC00",
-  Orange: "#FF7800",
-  Moov: "#06B6D4",
-};
-
-const STATUS_CFG = {
-  pending: { color: "#6B7280", label: "En attente", icon: "◌" },
-  in_progress: { color: "#F59E0B", label: "En cours", icon: "⟳" },
-  completed: { color: "#4ADE80", label: "Audité", icon: "✓" },
-  critical: { color: "#E63329", label: "Critique", icon: "⚠" },
-  submitted: { color: "#A78BFA", label: "Soumis", icon: "📋" },
-  validated: { color: "#4ADE80", label: "Validé", icon: "✓" },
-  draft: { color: "#6B7280", label: "Brouillon", icon: "…" },
-};
-
-const ZONE_LABELS = {
-  lagune1: "Grand Abidjan",
-  lagune2: "Lagune 2",
-  south: "Zone Sud",
-  east: "Zone Est",
-  west: "Zone Ouest",
-  center: "Zone Centre",
-  north: "Zone Nord",
-};
+import { useTranslation } from "react-i18next";
 
 function timeAgo(date) {
   const diff = Math.floor((Date.now() - new Date(date)) / 1000);
@@ -34,7 +8,26 @@ function timeAgo(date) {
   return `${Math.floor(diff / 86400)}j`;
 }
 
-// ── Progress ring SVG ────────────────────────────────────
+const STATUS_CFG = {
+  pending: { color: "#6B7280", icon: "◌" },
+  in_progress: { color: "#F59E0B", icon: "⟳" },
+  completed: { color: "#4ADE80", icon: "✓" },
+  critical: { color: "#E63329", icon: "⚠" },
+  submitted: { color: "#A78BFA", icon: "📋" },
+  validated: { color: "#4ADE80", icon: "✓" },
+  draft: { color: "#6B7280", icon: "…" },
+};
+
+const ZONE_LABELS_KEYS = {
+  lagune1: "lagune1",
+  lagune2: "lagune2",
+  south: "south",
+  east: "east",
+  west: "west",
+  center: "center",
+  north: "north",
+};
+
 function ProgressRing({ pct = 0, size = 64, stroke = 5, color = "#E63329" }) {
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
@@ -71,22 +64,23 @@ function ProgressRing({ pct = 0, size = 64, stroke = 5, color = "#E63329" }) {
   );
 }
 
+const CRIT_CFG = {
+  critical: { color: "#E63329" },
+  high: { color: "#F59E0B" },
+  normal: { color: "#4ADE80" },
+  excellent: { color: "#06B6D4" },
+};
+
 export default function DashboardRightPanel({
   dashData,
   activityData,
   isConnected,
 }) {
+  const { t } = useTranslation();
   const g = dashData?.global || {};
   const pct = g.progressPercent ?? 0;
   const zones = dashData?.zones || [];
   const crit = dashData?.criticality || [];
-
-  const CRIT_CFG = {
-    critical: { color: "#E63329", label: "Critique" },
-    high: { color: "#F59E0B", label: "Élevé" },
-    normal: { color: "#4ADE80", label: "Normal" },
-    excellent: { color: "#06B6D4", label: "Excellent" },
-  };
 
   return (
     <div
@@ -98,7 +92,7 @@ export default function DashboardRightPanel({
         background: "var(--bg-card)",
       }}
     >
-      {/* ── 1. AVANCEMENT GLOBAL ──────────────────────── */}
+      {/* 1. AVANCEMENT GLOBAL */}
       <div
         style={{
           padding: "14px 16px",
@@ -123,7 +117,7 @@ export default function DashboardRightPanel({
               letterSpacing: "2px",
             }}
           >
-            Avancement Global
+            {t("dashboard.rightPanel.globalProgress")}
           </span>
           <span
             style={{
@@ -133,11 +127,10 @@ export default function DashboardRightPanel({
               fontWeight: 600,
             }}
           >
-            Détails →
+            {t("dashboard.rightPanel.details")}
           </span>
         </div>
 
-        {/* Ring + chiffres */}
         <div
           style={{
             display: "flex",
@@ -166,7 +159,10 @@ export default function DashboardRightPanel({
                 marginTop: "3px",
               }}
             >
-              {g.completedAudits ?? 0} / {g.totalSites ?? 0} sites complétés
+              {t("dashboard.rightPanel.sitesCompleted", {
+                completed: g.completedAudits ?? 0,
+                total: g.totalSites ?? 0,
+              })}
             </div>
             <div
               style={{
@@ -176,12 +172,13 @@ export default function DashboardRightPanel({
                 fontWeight: 600,
               }}
             >
-              ↑ +{g.weeklyCompleted ?? 0} cette semaine
+              {t("dashboard.rightPanel.weeklyCompleted", {
+                count: g.weeklyCompleted ?? 0,
+              })}
             </div>
           </div>
         </div>
 
-        {/* Barres zones */}
         {zones
           .filter((z) => z.total > 0)
           .sort((a, b) => b.progress - a.progress)
@@ -197,7 +194,7 @@ export default function DashboardRightPanel({
                 <span
                   style={{ fontSize: "10px", color: "var(--text-secondary)" }}
                 >
-                  {ZONE_LABELS[z.zone] || z.zone}
+                  {t(`sites.zones.${z.zone}`, { defaultValue: z.zone })}
                 </span>
                 <span
                   style={{
@@ -241,7 +238,7 @@ export default function DashboardRightPanel({
           ))}
       </div>
 
-      {/* ── 2. MATRICE CRITICITÉ ──────────────────────── */}
+      {/* 2. MATRICE CRITICITÉ */}
       <div
         style={{
           padding: "12px 16px",
@@ -259,7 +256,7 @@ export default function DashboardRightPanel({
             marginBottom: "10px",
           }}
         >
-          Matrice Criticité IA
+          {t("dashboard.rightPanel.criticalityMatrix")}
         </div>
         <div
           style={{
@@ -303,7 +300,7 @@ export default function DashboardRightPanel({
                       marginTop: "3px",
                     }}
                   >
-                    {cfg.label}
+                    {t(`dashboard.rightPanel.criticality.${c.level}`)}
                   </div>
                 </div>
               );
@@ -311,7 +308,7 @@ export default function DashboardRightPanel({
         </div>
       </div>
 
-      {/* ── 3. FLUX TERRAIN LIVE ──────────────────────── */}
+      {/* 3. FLUX TERRAIN LIVE */}
       <div
         style={{
           padding: "10px 16px 6px",
@@ -330,7 +327,7 @@ export default function DashboardRightPanel({
             letterSpacing: "2px",
           }}
         >
-          Flux Terrain Live
+          {t("dashboard.rightPanel.liveFeed")}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -347,7 +344,9 @@ export default function DashboardRightPanel({
               }}
             />
             <span style={{ fontSize: "9px", color: "var(--text-muted)" }}>
-              {isConnected ? "temps réel" : "polling"}
+              {isConnected
+                ? t("dashboard.rightPanel.realtime")
+                : t("dashboard.rightPanel.polling")}
             </span>
           </div>
           <span
@@ -358,12 +357,12 @@ export default function DashboardRightPanel({
               fontWeight: 600,
             }}
           >
-            Tout voir →
+            {t("dashboard.rightPanel.viewAll")}
           </span>
         </div>
       </div>
 
-      {/* Feed items — scroll */}
+      {/* Feed items */}
       <div style={{ flex: 1, overflowY: "auto", scrollbarWidth: "none" }}>
         <style>{`
           @keyframes pulseDot { 0%,100%{opacity:1} 50%{opacity:0.5} }
@@ -379,7 +378,7 @@ export default function DashboardRightPanel({
               textAlign: "center",
             }}
           >
-            Aucune activité récente
+            {t("dashboard.rightPanel.noActivity")}
           </div>
         ) : (
           (activityData || []).map((a, i) => {
@@ -420,7 +419,6 @@ export default function DashboardRightPanel({
                 >
                   {cfg.icon}
                 </div>
-
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div
                     style={{
@@ -469,7 +467,9 @@ export default function DashboardRightPanel({
                         border: `1px solid ${cfg.color}30`,
                       }}
                     >
-                      {cfg.label}
+                      {t(`dashboard.rightPanel.status.${a.status}`, {
+                        defaultValue: a.status,
+                      })}
                     </span>
                     {a.globalScore != null && (
                       <span
@@ -484,7 +484,8 @@ export default function DashboardRightPanel({
                                 : "#E63329",
                         }}
                       >
-                        {a.globalScore}pts
+                        {a.globalScore}
+                        {t("dashboard.activity.pts")}
                       </span>
                     )}
                   </div>

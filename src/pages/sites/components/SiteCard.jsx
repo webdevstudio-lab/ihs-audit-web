@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Eye, Edit2, Trash2, MapPin } from "lucide-react";
 import {
   STATUS_STYLE,
@@ -7,6 +8,7 @@ import {
 } from "../../../constants/sites.constants.js";
 
 export default function SiteCard({ site, onView, onEdit, onDelete }) {
+  const { t } = useTranslation();
   const status = STATUS_STYLE[site.status] || STATUS_STYLE.pending;
   const priority = PRIORITY_STYLE[site.priority];
 
@@ -33,11 +35,9 @@ export default function SiteCard({ site, onView, onEdit, onDelete }) {
         e.currentTarget.style.boxShadow = "none";
       }}
     >
-      {/* Barre statut haut */}
       <div style={{ height: "2px", background: status.color }} />
 
       <div style={{ padding: "14px" }}>
-        {/* Header */}
         <div
           style={{
             display: "flex",
@@ -117,7 +117,6 @@ export default function SiteCard({ site, onView, onEdit, onDelete }) {
           </div>
         </div>
 
-        {/* Ville + Zone */}
         <div
           style={{
             display: "flex",
@@ -128,65 +127,39 @@ export default function SiteCard({ site, onView, onEdit, onDelete }) {
         >
           <MapPin size={10} color="var(--text-muted)" />
           <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>
-            {site.city} — {ZONES_LABEL[site.zone] || "—"}
+            {site.city} — {t(`sites.zones.${site.zone}`, { defaultValue: "—" })}
           </span>
         </div>
 
-        {/* Typologie */}
         {site.typology && (
           <div style={{ marginBottom: "8px" }}>
-            <span
-              style={{
-                fontSize: "9px",
-                fontWeight: 600,
-                padding: "2px 7px",
-                borderRadius: "2px",
-                textTransform: "uppercase",
-                background: "var(--bg-elevated)",
-                color: "var(--text-muted)",
-                border: "1px solid var(--border)",
-              }}
-            >
-              {site.typology.replace(/_/g, " ")}
-            </span>
-            {site.configuration && (
-              <span
-                style={{
-                  fontSize: "9px",
-                  fontWeight: 600,
-                  padding: "2px 7px",
-                  borderRadius: "2px",
-                  textTransform: "uppercase",
-                  background: "var(--bg-elevated)",
-                  color: "var(--text-muted)",
-                  border: "1px solid var(--border)",
-                  marginLeft: "4px",
-                }}
-              >
-                {site.configuration}
-              </span>
-            )}
-            {site.siteType && (
-              <span
-                style={{
-                  fontSize: "9px",
-                  fontWeight: 600,
-                  padding: "2px 7px",
-                  borderRadius: "2px",
-                  textTransform: "uppercase",
-                  background: "var(--bg-elevated)",
-                  color: "var(--text-muted)",
-                  border: "1px solid var(--border)",
-                  marginLeft: "4px",
-                }}
-              >
-                {site.siteType}
-              </span>
-            )}
+            {[
+              site.typology.replace(/_/g, " "),
+              site.configuration,
+              site.siteType,
+            ]
+              .filter(Boolean)
+              .map((val, i) => (
+                <span
+                  key={i}
+                  style={{
+                    fontSize: "9px",
+                    fontWeight: 600,
+                    padding: "2px 7px",
+                    borderRadius: "2px",
+                    textTransform: "uppercase",
+                    background: "var(--bg-elevated)",
+                    color: "var(--text-muted)",
+                    border: "1px solid var(--border)",
+                    marginLeft: i > 0 ? "4px" : 0,
+                  }}
+                >
+                  {val}
+                </span>
+              ))}
           </div>
         )}
 
-        {/* Clients */}
         <div
           style={{
             display: "flex",
@@ -216,7 +189,6 @@ export default function SiteCard({ site, onView, onEdit, onDelete }) {
           })}
         </div>
 
-        {/* Actions */}
         <div
           style={{
             display: "flex",
@@ -227,16 +199,16 @@ export default function SiteCard({ site, onView, onEdit, onDelete }) {
           onClick={(e) => e.stopPropagation()}
         >
           <button onClick={() => onView(site)} style={btnStyle("#06B6D4")}>
-            <Eye size={11} /> Détail
+            <Eye size={11} /> {t("sites.actions.detail")}
           </button>
           <button
             onClick={() => onEdit(site)}
             style={btnStyle("var(--text-muted)")}
           >
-            <Edit2 size={11} /> Modifier
+            <Edit2 size={11} /> {t("sites.actions.modify")}
           </button>
           <button onClick={() => onDelete(site)} style={btnStyle("#E63329")}>
-            <Trash2 size={11} /> Supprimer
+            <Trash2 size={11} /> {t("sites.actions.delete")}
           </button>
         </div>
       </div>

@@ -1,6 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { Users } from "lucide-react";
 
 export default function TechnicianEmpty() {
+  const { t } = useTranslation();
   return (
     <div
       style={{
@@ -38,10 +40,10 @@ export default function TechnicianEmpty() {
             margin: "0 0 4px",
           }}
         >
-          Aucun technicien
+          {t("technicians.noTech")}
         </p>
         <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: 0 }}>
-          Créez votre premier technicien en cliquant sur le bouton ci-dessus
+          {t("technicians.noTechHint")}
         </p>
       </div>
     </div>

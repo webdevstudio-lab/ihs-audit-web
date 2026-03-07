@@ -1,0 +1,463 @@
+{
+  "nav": {
+    "label": "Navigation",
+    "dashboard": "Dashboard",
+    "sites": "Telecom Sites",
+    "audits": "Active Audits",
+    "technicians": "Technicians",
+    "stats": "Statistics"
+  },
+  "sidebar": {
+    "stats": {
+      "progress": "Progress",
+      "critical": "Critical",
+      "teams": "Teams",
+      "completed": "Completed"
+    }
+  },
+  "topbar": {
+    "pages": {
+      "/": {
+        "title": "Dashboard",
+        "subtitle": "Global telecom network overview"
+      },
+      "/sites": { "title": "Sites", "subtitle": "Telecom site management" },
+      "/audits": { "title": "Audits", "subtitle": "Field audit tracking" },
+      "/technicians": { "title": "Technicians", "subtitle": "Team management" },
+      "/stats": { "title": "Statistics", "subtitle": "Analytics and reports" }
+    },
+    "searchPlaceholder": "Search a site, audit...",
+    "live": "LIVE",
+    "notifications": "Notifications",
+    "liveFeed": "Live Feed"
+  },
+  "profile": {
+    "logout": "Logout",
+    "logoutSuccess": "Successfully logged out"
+  },
+  "map": {
+    "allSites": "All",
+    "critical": "⚠ Critical",
+    "inProgress": "● In progress",
+    "pending": "◌ Pending",
+    "completed": "✓ Completed",
+    "filters": "Filters",
+    "search": "Site, code, city...",
+    "equipment": "Equipment",
+    "brand": "Brand",
+    "condition": "Condition",
+    "allEquipments": "All equipment",
+    "allBrands": "All brands",
+    "allConditions": "Any condition",
+    "resetFilters": "✕ Reset all filters",
+    "sitesDisplayed": "site(s) displayed",
+    "noGps": "without GPS",
+    "statusTitle": "Site status",
+    "loading": "⏳ Loading...",
+    "noSite": "No site found",
+    "siteCount": "{{count}} site(s)"
+  },
+  "tooltip": {
+    "zone": "Zone",
+    "priority": "Priority",
+    "typology": "Typology",
+    "config": "Config",
+    "type": "Type",
+    "aiScore": "AI Score",
+    "notAudited": "Not audited",
+    "viewReport": "View report →",
+    "locked": "Locked — click elsewhere to close"
+  },
+  "connection": {
+    "internetLost": "Internet connection lost",
+    "internetDesc": "Your device is no longer connected to the Internet. Check your Wi-Fi or Ethernet connection.",
+    "serverDown": "API server unreachable",
+    "serverDesc": "The IHS Towers server is not responding. It may be under maintenance or the database is unavailable.",
+    "internet": "Internet",
+    "api": "API / Server",
+    "database": "Database",
+    "operational": "● Operational",
+    "offline": "● Offline",
+    "retry": "Retry now",
+    "checking": "Checking...",
+    "networkTag": "NETWORK",
+    "serverTag": "SERVER"
+  },
+  "language": {
+    "label": "Langue / Language"
+  },
+  "common": {
+    "reset": "✕ Reset",
+    "close": "×",
+    "loading": "Loading...",
+    "error": "Error",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "appName": "iPT PowerTech",
+    "appSubtitle": "Audit Intelligence"
+  },
+  "technicians": {
+    "title": "Technicians",
+    "subtitle": "Field team management",
+    "newTech": "New technician",
+    "realtimeActive": "Real-time active",
+    "polling": "Polling 30s",
+    "loading": "Loading technicians...",
+    "count_one": "{{count}} technician",
+    "count_other": "{{count}} technicians",
+    "noTech": "No technician",
+    "noTechHint": "Create your first technician by clicking the button above",
+    "search": "Search name, code, phone...",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive",
+      "working": "Working"
+    },
+    "table": {
+      "technician": "Technician",
+      "code": "Code",
+      "phone": "Phone",
+      "zone": "Zone",
+      "audits": "Audits",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "stats": {
+      "total": "Total",
+      "active": "Active",
+      "inactive": "Inactive",
+      "working": "On audit"
+    },
+    "status": {
+      "active": "● Active",
+      "inactive": "○ Inactive"
+    },
+    "zones": {
+      "lagune1": "Lagune 1 — Abidjan Est",
+      "lagune2": "Lagune 2 — Abidjan Ouest",
+      "south": "Zone Sud",
+      "east": "Zone Est",
+      "west": "Zone Ouest",
+      "center": "Zone Centre",
+      "north": "Zone Nord",
+      "lagune1Short": "Lagune 1",
+      "lagune2Short": "Lagune 2",
+      "unassigned": "Non assigné"
+    },
+    "actions": {
+      "view": "View details",
+      "edit": "Edit",
+      "code": "Access code",
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "createdOn": "Created on",
+    "modal": {
+      "createTitle": "New technician",
+      "editTitle": "Edit technician",
+      "editSubtitle": "Editing {{name}}",
+      "generatingCode": "Generating code...",
+      "autoCode": "Automatically assigned code:",
+      "nameLabel": "Full name *",
+      "namePlaceholder": "E.g. Kofi Diallo",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+225 07 00 00 00 00",
+      "zoneLabel": "Intervention zone",
+      "zoneSelect": "Select a zone",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "update": "Update",
+      "create": "Create technician",
+      "successCreate": "Technician created",
+      "successUpdate": "Technician updated",
+      "errorCreate": "Error during creation",
+      "errorName": "Name is required (min 2 characters)",
+      "errorCode": "Technician code unavailable, please retry"
+    },
+    "codeModal": {
+      "title": "Access code",
+      "newPassword": "New password",
+      "newPasswordPlaceholder": "New access code",
+      "confirmPassword": "Confirm password",
+      "confirmPlaceholder": "Repeat access code",
+      "mismatch": "Passwords do not match",
+      "cancel": "Cancel",
+      "updating": "Updating...",
+      "update": "Update",
+      "successUpdate": "Access code updated for {{name}}",
+      "errorEmpty": "Please enter a new password",
+      "errorMin": "Minimum 6 characters",
+      "errorMismatch": "Passwords do not match",
+      "errorUpdate": "Error during update"
+    },
+    "drawer": {
+      "information": "Information",
+      "performance": "Performance",
+      "recentAudits": "Recent audits",
+      "phone": "Phone",
+      "zone": "Zone",
+      "createdAt": "Created on",
+      "completionRate": "Completion rate",
+      "noRecentAudit": "No recent audit",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "perf": {
+        "total": "Total audits",
+        "completed": "Completed",
+        "inProgress": "In progress",
+        "critical": "Critical"
+      }
+    },
+    "toggleSuccess": "{{name}} {{status}}",
+    "toggleActivated": "activated",
+    "toggleDeactivated": "deactivated",
+    "toggleError": "Error changing status"
+  },
+  "sites": {
+    "title": "Telecom Sites",
+    "subtitle": "Site portfolio management",
+    "newSite": "New site",
+    "realtimeActive": "Real-time active",
+    "polling": "Polling 30s",
+    "viewTable": "☰ Table",
+    "viewGrid": "⊞ Grid",
+    "loading": "Loading sites...",
+    "loadingShort": "Loading...",
+    "count_one": "{{count}} site",
+    "count_other": "{{count}} sites",
+    "noSite": "No site found",
+    "noSiteHint": "Create your first site or adjust the filters",
+    "search": "Name, code, city...",
+    "editSite": "Edit this site",
+    "stats": {
+      "total": "Total sites",
+      "pending": "Pending",
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "critical": "Critical"
+    },
+    "filters": {
+      "allZones": "All zones",
+      "allClients": "All clients",
+      "allPriorities": "All priorities",
+      "allTypologies": "All typologies",
+      "statuses": {
+        "all": "All",
+        "pending": "Pending",
+        "in_progress": "In progress",
+        "completed": "Completed",
+        "critical": "Critical"
+      }
+    },
+    "table": {
+      "site": "Site",
+      "zone": "Zone",
+      "clients": "Clients",
+      "typology": "Typology",
+      "configType": "Config/Type",
+      "priority": "Priority",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "View details",
+      "edit": "Edit",
+      "delete": "Delete",
+      "detail": "Detail",
+      "modify": "Edit"
+    },
+    "zones": {
+      "lagune1": "Lagoon 1 — Abidjan East",
+      "lagune2": "Lagoon 2 — Abidjan West",
+      "south": "South Zone",
+      "east": "East Zone",
+      "west": "West Zone",
+      "center": "Central Zone",
+      "north": "North Zone"
+    },
+    "access": {
+      "easy": "Easy — Paved road",
+      "moderate": "Moderate — Dirt track",
+      "difficult": "Difficult — Degraded track",
+      "very_hard": "Very difficult — 4x4 required",
+      "blocked": "Blocked / Closed"
+    },
+    "drawer": {
+      "classification": "Classification",
+      "localisation": "Location",
+      "access": "Site access",
+      "contacts": "On-site contacts",
+      "notes": "Notes",
+      "typology": "Typology",
+      "configuration": "Configuration",
+      "siteType": "Site type",
+      "priority": "Priority",
+      "city": "City",
+      "region": "Region",
+      "zone": "Zone",
+      "address": "Address",
+      "gps": "GPS",
+      "accessLevel": "Level",
+      "keys": "Keys",
+      "accessNotes": "Notes"
+    },
+    "modal": {
+      "createTitle": "New site",
+      "editTitle": "Edit site",
+      "createSubtitle": "Fill in the site information",
+      "classification": "Classification",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "update": "Update",
+      "create": "Create site",
+      "successCreate": "Site created successfully",
+      "successUpdate": "Site updated",
+      "errorSave": "Error while saving",
+      "errorCode": "Code is required",
+      "errorName": "Name is required",
+      "errorCity": "City is required",
+      "errorClient": "At least one client required",
+      "fields": {
+        "code": "Code *",
+        "name": "Site name *",
+        "city": "City *",
+        "region": "Region",
+        "zone": "Zone",
+        "address": "Address",
+        "lat": "Latitude",
+        "lng": "Longitude",
+        "clients": "Clients *",
+        "typology": "Energy typology",
+        "configuration": "Configuration",
+        "siteType": "Site type",
+        "priority": "Priority",
+        "accessLevel": "Access level",
+        "notes": "Notes",
+        "zoneSelect": "Select a zone",
+        "select": "Select",
+        "notesPlaceholder": "Additional information..."
+      }
+    },
+    "delete": {
+      "title": "Delete site",
+      "subtitle": "You are about to delete the site:",
+      "code": "Code",
+      "warning": "⚠️ This action is irreversible. All associated audits will become orphaned.",
+      "cancel": "Cancel",
+      "deleting": "Deleting...",
+      "confirm": "Confirm deletion",
+      "success": "Site {{code}} deleted",
+      "error": "Error while deleting"
+    }
+  },
+  "dashboard": {
+    "realtimeActive": "Real-time active",
+    "polling": "Polling 30s",
+    "statusBar": {
+      "apiConnected": "API connected",
+      "websocketLive": "WebSocket live",
+      "polling": "Polling 30s",
+      "activeTechs": "{{count}} active technicians",
+      "geolocalized": "{{gps}}/{{total}} geolocated sites",
+      "noGps": "{{count}} without GPS",
+      "footer": "IPT POWERTECH GROUP · AUDIT INTELLIGENCE PLATFORM · v2.1.0"
+    },
+    "kpi": {
+      "totalSites": "Total sites",
+      "completedAudits": "Validated audits",
+      "inProgress": "In progress",
+      "submitted": "Pending validation",
+      "critical": "Critical sites",
+      "activeTechs": "Active technicians"
+    },
+    "rightPanel": {
+      "globalProgress": "Global Progress",
+      "details": "Details →",
+      "sitesCompleted": "{{completed}} / {{total}} sites completed",
+      "weeklyCompleted": "↑ +{{count}} this week",
+      "criticalityMatrix": "AI Criticality Matrix",
+      "liveFeed": "Live Field Feed",
+      "realtime": "real-time",
+      "polling": "polling",
+      "viewAll": "View all →",
+      "noActivity": "No recent activity",
+      "criticality": {
+        "critical": "Critical",
+        "high": "High",
+        "normal": "Normal",
+        "excellent": "Excellent"
+      },
+      "status": {
+        "validated": "Validated",
+        "submitted": "Submitted",
+        "in_progress": "In progress",
+        "draft": "Draft",
+        "pending": "Pending"
+      }
+    },
+    "sidebar": {
+      "progress": "Progress",
+      "critical": "Critical",
+      "teams": "Teams",
+      "completed": "Completed",
+      "zoneProgress": "Zone progress",
+      "criticalityMatrix": "Criticality Matrix",
+      "criticality": {
+        "critical": "Critical",
+        "high": "High",
+        "normal": "Normal",
+        "excellent": "Excellent"
+      }
+    },
+    "activity": {
+      "title": "Field activity",
+      "noActivity": "No recent activity",
+      "pts": "pts"
+    },
+    "criticality": {
+      "title": "Criticality matrix",
+      "labels": {
+        "excellent": "Excellent",
+        "normal": "Normal",
+        "elevated": "Elevated",
+        "high": "High",
+        "critical": "Critical",
+        "unknown": "Unknown"
+      },
+      "tooltip": "Audits"
+    },
+    "map": {
+      "filters": "⚙ Filters",
+      "filtersOpen": "▲",
+      "filtersClosed": "▼",
+      "resetFilters": "✕ Reset",
+      "resetAll": "✕ Reset all filters",
+      "search": "Site, code, city...",
+      "statusTitle": "Site status",
+      "sitesDisplayed_one": "📍 {{count}} site displayed",
+      "sitesDisplayed_other": "📍 {{count}} sites displayed",
+      "noGps": "⚠ {{count}} without GPS",
+      "loading": "⏳ Loading...",
+      "noSite": "No site",
+      "siteCount_one": "✓ {{count}} site",
+      "siteCount_other": "✓ {{count}} site(s)",
+      "allBrands": "All brands",
+      "labels": {
+        "client": "Client",
+        "zone": "Zone",
+        "typology": "Typology",
+        "config": "Config",
+        "type": "Type",
+        "equipment": "🔧 Equipment",
+        "brand": "Brand",
+        "condition": "Condition"
+      }
+    }
+  }
+}

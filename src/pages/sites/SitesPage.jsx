@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { sitesApi } from "../../api/sites.api.js";
 import { useSocket } from "../../hooks/useSocket.js";
 import SitesHeader from "./components/SitesHeader.jsx";
@@ -13,6 +14,7 @@ import SiteDeleteModal from "./components/SiteDeleteModal.jsx";
 import { Wifi, WifiOff } from "lucide-react";
 
 export default function SitesPage() {
+  const { t } = useTranslation();
   const { isConnected } = useSocket();
 
   const [view, setView] = useState("table");
@@ -41,7 +43,6 @@ export default function SitesPage() {
 
   const sites = useMemo(() => {
     let list = data?.data || [];
-
     if (search) {
       const q = search.toLowerCase();
       list = list.filter(
@@ -51,10 +52,8 @@ export default function SitesPage() {
           s.city?.toLowerCase().includes(q),
       );
     }
-
-    if (filters.status && filters.status !== "all") {
+    if (filters.status && filters.status !== "all")
       list = list.filter((s) => s.status === filters.status);
-    }
     if (filters.zone) list = list.filter((s) => s.zone === filters.zone);
     if (filters.client)
       list = list.filter((s) => s.clients?.includes(filters.client));
@@ -62,13 +61,11 @@ export default function SitesPage() {
       list = list.filter((s) => s.priority === filters.priority);
     if (filters.typology)
       list = list.filter((s) => s.typology === filters.typology);
-
     return list;
   }, [data, search, filters]);
 
   return (
     <div style={{ padding: "24px" }}>
-      {/* Indicateur socket */}
       <div
         style={{
           display: "flex",
@@ -82,14 +79,14 @@ export default function SitesPage() {
           <>
             <Wifi size={12} color="#4ADE80" />
             <span style={{ fontSize: "10px", color: "#4ADE80" }}>
-              Temps réel actif
+              {t("sites.realtimeActive")}
             </span>
           </>
         ) : (
           <>
             <WifiOff size={12} color="#F59E0B" />
             <span style={{ fontSize: "10px", color: "#F59E0B" }}>
-              Polling 30s
+              {t("sites.polling")}
             </span>
           </>
         )}
@@ -100,9 +97,7 @@ export default function SitesPage() {
         view={view}
         onViewChange={setView}
       />
-
       <SitesStats />
-
       <SitesFilters
         onSearch={setSearch}
         onFilter={handleFilter}

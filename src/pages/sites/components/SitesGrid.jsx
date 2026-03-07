@@ -1,8 +1,17 @@
+import { useTranslation } from "react-i18next";
 import SiteCard from "./SiteCard.jsx";
 import SiteEmpty from "./SiteEmpty.jsx";
 import { Loader2 } from "lucide-react";
 
-export default function SitesGrid({ sites, loading, onView, onEdit }) {
+export default function SitesGrid({
+  sites,
+  loading,
+  onView,
+  onEdit,
+  onDelete,
+}) {
+  const { t } = useTranslation();
+
   if (loading)
     return (
       <div
@@ -16,7 +25,7 @@ export default function SitesGrid({ sites, loading, onView, onEdit }) {
         }}
       >
         <Loader2 size={18} style={{ animation: "spin 1s linear infinite" }} />
-        <span style={{ fontSize: "13px" }}>Chargement...</span>
+        <span style={{ fontSize: "13px" }}>{t("sites.loadingShort")}</span>
         <style>{`@keyframes spin { to { transform:rotate(360deg); } }`}</style>
       </div>
     );
@@ -32,7 +41,13 @@ export default function SitesGrid({ sites, loading, onView, onEdit }) {
       }}
     >
       {sites.map((site) => (
-        <SiteCard key={site._id} site={site} onView={onView} onEdit={onEdit} />
+        <SiteCard
+          key={site._id}
+          site={site}
+          onView={onView}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       ))}
     </div>
   );

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 export default function DashboardStatusBar({
   isConnected,
   sitesWithGPS,
@@ -5,22 +7,36 @@ export default function DashboardStatusBar({
   allSites,
   global: g,
 }) {
+  const { t } = useTranslation();
+
   const items = [
-    { color: "#4ADE80", label: "API connectée" },
+    { color: "#4ADE80", label: t("dashboard.statusBar.apiConnected") },
     {
       color: isConnected ? "#4ADE80" : "#F59E0B",
-      label: isConnected ? "WebSocket live" : "Polling 30s",
+      label: isConnected
+        ? t("dashboard.statusBar.websocketLive")
+        : t("dashboard.statusBar.polling"),
     },
     {
       color: "#F59E0B",
-      label: `${g.activeTechniciansCount ?? 0} techniciens actifs`,
+      label: t("dashboard.statusBar.activeTechs", {
+        count: g.activeTechniciansCount ?? 0,
+      }),
     },
     {
       color: "#06B6D4",
-      label: `${sitesWithGPS?.length ?? 0}/${allSites?.length ?? 0} sites géolocalisés`,
+      label: t("dashboard.statusBar.geolocalized", {
+        gps: sitesWithGPS?.length ?? 0,
+        total: allSites?.length ?? 0,
+      }),
     },
     ...(sitesWithoutGPS > 0
-      ? [{ color: "#F59E0B", label: `${sitesWithoutGPS} sans GPS` }]
+      ? [
+          {
+            color: "#F59E0B",
+            label: t("dashboard.statusBar.noGps", { count: sitesWithoutGPS }),
+          },
+        ]
       : []),
   ];
 
@@ -62,7 +78,7 @@ export default function DashboardStatusBar({
           color: "var(--text-muted)",
         }}
       >
-        IPT POWERTECH GROUP · AUDIT INTELLIGENCE PLATFORM · v2.1.0
+        {t("dashboard.statusBar.footer")}
       </div>
     </div>
   );

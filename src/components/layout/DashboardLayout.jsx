@@ -1,8 +1,13 @@
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar/index.jsx";
 import Topbar from "./Topbar/index.jsx";
+import { useConnectionStatus } from "../../hooks/useConnectionStatus.js";
+import ConnectionModal from "../ui/ConnectionModal.jsx";
 
+// Pas de texte UI dans ce composant — les traductions sont dans ConnectionModal
 export default function DashboardLayout() {
+  const connectionStatus = useConnectionStatus();
+
   return (
     <div
       style={{
@@ -15,6 +20,7 @@ export default function DashboardLayout() {
         transition: "background 0.3s ease, color 0.3s ease",
       }}
     >
+      <ConnectionModal {...connectionStatus} />
       <Topbar />
 
       <div
@@ -56,7 +62,6 @@ export default function DashboardLayout() {
             }}
           />
 
-          {/* Outlet — prend toute la hauteur restante */}
           <div
             style={{
               position: "relative",

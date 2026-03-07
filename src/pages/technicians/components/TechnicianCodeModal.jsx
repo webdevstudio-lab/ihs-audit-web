@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { usersApi } from "../../../api/users.api.js";
 import { notify } from "../../../utils/toast.jsx";
 import { X, KeyRound, Eye, EyeOff, Save } from "lucide-react";
 
 export default function TechnicianCodeModal({ tech, onClose }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -15,12 +17,14 @@ export default function TechnicianCodeModal({ tech, onClose }) {
     mutationFn: () => usersApi.update(tech._id, { password }),
     onSuccess: () => {
       qc.invalidateQueries(["technicians-list"]);
-      notify.success(`Code d'accès mis à jour pour ${tech.name}`);
+      notify.success(
+        t("technicians.codeModal.successUpdate", { name: tech.name }),
+      );
       onClose();
     },
     onError: (err) => {
       notify.error(
-        err.response?.data?.message || "Erreur lors de la mise à jour",
+        err.response?.data?.message || t("technicians.codeModal.errorUpdate"),
       );
     },
   });
@@ -28,15 +32,15 @@ export default function TechnicianCodeModal({ tech, onClose }) {
   function handleSubmit(e) {
     e.preventDefault();
     if (!password) {
-      notify.error("Saisissez un nouveau mot de passe");
+      notify.error(t("technicians.codeModal.errorEmpty"));
       return;
     }
     if (password.length < 6) {
-      notify.error("Minimum 6 caractères");
+      notify.error(t("technicians.codeModal.errorMin"));
       return;
     }
     if (password !== confirm) {
-      notify.error("Les mots de passe ne correspondent pas");
+      notify.error(t("technicians.codeModal.errorMismatch"));
       return;
     }
     mutation.mutate();
@@ -69,7 +73,6 @@ export default function TechnicianCodeModal({ tech, onClose }) {
           overflow: "hidden",
         }}
       >
-        {/* Ligne cyan haut */}
         <div
           style={{
             position: "absolute",
@@ -116,7 +119,7 @@ export default function TechnicianCodeModal({ tech, onClose }) {
                   margin: 0,
                 }}
               >
-                Code d'accès
+                {t("technicians.codeModal.title")}
               </h2>
               <p
                 style={{
@@ -162,12 +165,14 @@ export default function TechnicianCodeModal({ tech, onClose }) {
                   marginBottom: "6px",
                 }}
               >
-                Nouveau mot de passe
+                {t("technicians.codeModal.newPassword")}
               </label>
               <div style={{ position: "relative" }}>
                 <input
                   type={showPwd ? "text" : "password"}
-                  placeholder="Nouveau code d'accès"
+                  placeholder={t(
+                    "technicians.codeModal.newPasswordPlaceholder",
+                  )}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   style={{
@@ -222,12 +227,12 @@ export default function TechnicianCodeModal({ tech, onClose }) {
                   marginBottom: "6px",
                 }}
               >
-                Confirmer le mot de passe
+                {t("technicians.codeModal.confirmPassword")}
               </label>
               <div style={{ position: "relative" }}>
                 <input
                   type={showConfirm ? "text" : "password"}
-                  placeholder="Répétez le code d'accès"
+                  placeholder={t("technicians.codeModal.confirmPlaceholder")}
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                   style={{
@@ -277,7 +282,7 @@ export default function TechnicianCodeModal({ tech, onClose }) {
                     marginTop: "4px",
                   }}
                 >
-                  Les mots de passe ne correspondent pas
+                  {t("technicians.codeModal.mismatch")}
                 </p>
               )}
             </div>
@@ -308,7 +313,7 @@ export default function TechnicianCodeModal({ tech, onClose }) {
                 fontFamily: "'Space Grotesk',sans-serif",
               }}
             >
-              Annuler
+              {t("technicians.codeModal.cancel")}
             </button>
             <button
               type="submit"
@@ -329,7 +334,9 @@ export default function TechnicianCodeModal({ tech, onClose }) {
               }}
             >
               <Save size={13} />
-              {mutation.isPending ? "Mise à jour..." : "Mettre à jour"}
+              {mutation.isPending
+                ? t("technicians.codeModal.updating")
+                : t("technicians.codeModal.update")}
             </button>
           </div>
         </form>

@@ -1,6 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { MapPin } from "lucide-react";
 
 export default function SiteEmpty() {
+  const { t } = useTranslation();
   return (
     <div
       style={{
@@ -38,10 +40,10 @@ export default function SiteEmpty() {
             margin: "0 0 4px",
           }}
         >
-          Aucun site trouvé
+          {t("sites.noSite")}
         </p>
         <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: 0 }}>
-          Créez votre premier site ou modifiez les filtres
+          {t("sites.noSiteHint")}
         </p>
       </div>
     </div>

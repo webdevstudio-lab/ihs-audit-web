@@ -1,19 +1,27 @@
+import { useTranslation } from "react-i18next";
+
 export default function SidebarMiniStats({ stats }) {
+  const { t } = useTranslation();
+
   const items = [
     {
       val: stats?.progressPercent != null ? `${stats.progressPercent}%` : "—",
-      label: "Avancement",
+      label: t("sidebar.stats.progress"),
       color: "var(--brand-green)",
     },
     {
       val: stats?.criticalSites ?? "—",
-      label: "Critiques",
+      label: t("sidebar.stats.critical"),
       color: "var(--brand-red)",
     },
-    { val: "18", label: "Équipes", color: "var(--brand-cyan)" },
+    {
+      val: "18",
+      label: t("sidebar.stats.teams"),
+      color: "var(--brand-cyan)",
+    },
     {
       val: stats?.completedAudits ?? "—",
-      label: "Complétés",
+      label: t("sidebar.stats.completed"),
       color: "#F59E0B",
     },
   ];

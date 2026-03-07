@@ -1,17 +1,19 @@
+import { useTranslation } from "react-i18next";
 import SiteRow from "./SiteRow.jsx";
 import SiteEmpty from "./SiteEmpty.jsx";
 import { Loader2 } from "lucide-react";
 
-const HEADERS = [
-  { label: "Site", width: "20%" },
-  { label: "Zone", width: "10%" },
-  { label: "Clients", width: "10%" },
-  { label: "Typologie", width: "14%" },
-  { label: "Config/Type", width: "10%" },
-  { label: "Priorité", width: "10%" },
-  { label: "Statut", width: "10%" },
-  { label: "Actions", width: "8%" },
+const HEADER_KEYS = [
+  "site",
+  "zone",
+  "clients",
+  "typology",
+  "configType",
+  "priority",
+  "status",
+  "actions",
 ];
+const HEADER_WIDTHS = ["20%", "10%", "10%", "14%", "10%", "10%", "10%", "8%"];
 
 export default function SitesTable({
   sites,
@@ -20,6 +22,8 @@ export default function SitesTable({
   onEdit,
   onDelete,
 }) {
+  const { t } = useTranslation();
+
   if (loading)
     return (
       <div
@@ -36,7 +40,7 @@ export default function SitesTable({
         }}
       >
         <Loader2 size={18} style={{ animation: "spin 1s linear infinite" }} />
-        <span style={{ fontSize: "13px" }}>Chargement des sites...</span>
+        <span style={{ fontSize: "13px" }}>{t("sites.loading")}</span>
         <style>{`@keyframes spin { to { transform:rotate(360deg); } }`}</style>
       </div>
     );
@@ -60,9 +64,9 @@ export default function SitesTable({
               borderBottom: "1px solid var(--border)",
             }}
           >
-            {HEADERS.map(({ label, width }) => (
+            {HEADER_KEYS.map((key, i) => (
               <th
-                key={label}
+                key={key}
                 style={{
                   padding: "10px 16px",
                   textAlign: "left",
@@ -71,10 +75,10 @@ export default function SitesTable({
                   color: "var(--text-muted)",
                   textTransform: "uppercase",
                   letterSpacing: "1px",
-                  width,
+                  width: HEADER_WIDTHS[i],
                 }}
               >
-                {label}
+                {t(`sites.table.${key}`)}
               </th>
             ))}
           </tr>
@@ -100,7 +104,7 @@ export default function SitesTable({
           background: "var(--bg-elevated)",
         }}
       >
-        {sites.length} site{sites.length > 1 ? "s" : ""}
+        {t("sites.count", { count: sites.length })}
       </div>
     </div>
   );

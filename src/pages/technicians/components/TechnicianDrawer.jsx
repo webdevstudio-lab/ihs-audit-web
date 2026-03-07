@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   X,
   Phone,
@@ -7,17 +8,8 @@ import {
   AlertTriangle,
 } from "lucide-react";
 
-const ZONES_LABEL = {
-  lagune1: "Lagune 1 — Abidjan Est",
-  lagune2: "Lagune 2 — Abidjan Ouest",
-  south: "Zone Sud",
-  east: "Zone Est",
-  west: "Zone Ouest",
-  center: "Zone Centre",
-  north: "Zone Nord",
-};
-
 export default function TechnicianDrawer({ tech, onClose }) {
+  const { t } = useTranslation();
   if (!tech) return null;
 
   const stats = tech.stats || {};
@@ -35,15 +27,30 @@ export default function TechnicianDrawer({ tech, onClose }) {
       .toUpperCase() || "??";
 
   const PERF = [
-    { label: "Total audits", value: total, color: "#06B6D4" },
-    { label: "Complétés", value: completed, color: "#4ADE80" },
-    { label: "En cours", value: inProgress, color: "#F59E0B" },
-    { label: "Critiques", value: critical, color: "#E63329" },
+    {
+      label: t("technicians.drawer.perf.total"),
+      value: total,
+      color: "#06B6D4",
+    },
+    {
+      label: t("technicians.drawer.perf.completed"),
+      value: completed,
+      color: "#4ADE80",
+    },
+    {
+      label: t("technicians.drawer.perf.inProgress"),
+      value: inProgress,
+      color: "#F59E0B",
+    },
+    {
+      label: t("technicians.drawer.perf.critical"),
+      value: critical,
+      color: "#E63329",
+    },
   ];
 
   return (
     <>
-      {/* Overlay */}
       <div
         onClick={onClose}
         style={{
@@ -54,7 +61,6 @@ export default function TechnicianDrawer({ tech, onClose }) {
         }}
       />
 
-      {/* Drawer */}
       <div
         style={{
           position: "fixed",
@@ -75,17 +81,11 @@ export default function TechnicianDrawer({ tech, onClose }) {
           boxSizing: "border-box",
         }}
       >
-        <style>{`
-          @keyframes slideIn {
-            from { transform: translateX(100%); }
-            to   { transform: translateX(0); }
-          }
-        `}</style>
+        <style>{`@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }`}</style>
 
-        {/* Ligne rouge haut */}
         <div style={{ height: "2px", background: "#E63329", flexShrink: 0 }} />
 
-        {/* ── HEADER ─────────────────────────────────── */}
+        {/* Header */}
         <div
           style={{
             padding: "20px",
@@ -146,7 +146,6 @@ export default function TechnicianDrawer({ tech, onClose }) {
                 </span>
               </div>
             </div>
-
             <button
               onClick={onClose}
               style={{
@@ -157,7 +156,6 @@ export default function TechnicianDrawer({ tech, onClose }) {
                 display: "flex",
                 padding: "4px",
                 borderRadius: "4px",
-                transition: "color 0.2s",
               }}
               onMouseEnter={(e) =>
                 (e.currentTarget.style.color = "var(--text-primary)")
@@ -169,8 +167,6 @@ export default function TechnicianDrawer({ tech, onClose }) {
               <X size={18} />
             </button>
           </div>
-
-          {/* Badge statut */}
           <div style={{ marginTop: "12px" }}>
             <span
               style={{
@@ -183,54 +179,51 @@ export default function TechnicianDrawer({ tech, onClose }) {
                   ? "rgba(74,222,128,0.1)"
                   : "rgba(245,158,11,0.1)",
                 color: tech.isActive ? "#4ADE80" : "#F59E0B",
-                border: `1px solid ${
-                  tech.isActive
-                    ? "rgba(74,222,128,0.2)"
-                    : "rgba(245,158,11,0.2)"
-                }`,
+                border: `1px solid ${tech.isActive ? "rgba(74,222,128,0.2)" : "rgba(245,158,11,0.2)"}`,
               }}
             >
-              {tech.isActive ? "● Actif" : "○ Inactif"}
+              {tech.isActive
+                ? t("technicians.status.active")
+                : t("technicians.status.inactive")}
             </span>
           </div>
         </div>
 
-        {/* ── INFORMATIONS ───────────────────────────── */}
+        {/* Informations */}
         <div
           style={{
             padding: "16px 20px",
             borderBottom: "1px solid var(--border)",
           }}
         >
-          <SectionTitle>Informations</SectionTitle>
-
+          <SectionTitle>{t("technicians.drawer.information")}</SectionTitle>
           <InfoRow
             icon={<Phone size={13} />}
-            label="Téléphone"
+            label={t("technicians.drawer.phone")}
             value={tech.phone || "—"}
           />
           <InfoRow
             icon={<MapPin size={13} />}
-            label="Zone"
-            value={ZONES_LABEL[tech.zone] || tech.zone || "Non assigné"}
+            label={t("technicians.drawer.zone")}
+            value={t(`technicians.zones.${tech.zone}`, {
+              defaultValue: tech.zone || t("technicians.zones.unassigned"),
+            })}
           />
           <InfoRow
             icon={null}
-            label="Créé le"
-            value={new Date(tech.createdAt).toLocaleDateString("fr-FR")}
+            label={t("technicians.drawer.createdAt")}
+            value={new Date(tech.createdAt).toLocaleDateString()}
           />
         </div>
 
-        {/* ── PERFORMANCE ────────────────────────────── */}
+        {/* Performance */}
         <div
           style={{
             padding: "16px 20px",
             borderBottom: "1px solid var(--border)",
           }}
         >
-          <SectionTitle>Performance</SectionTitle>
-
-          {/* Grid 2x2 */}
+          <SectionTitle>{t("technicians.drawer.performance")}</SectionTitle>
           <div
             style={{
               display: "grid",
@@ -277,8 +270,6 @@ export default function TechnicianDrawer({ tech, onClose }) {
               </div>
             ))}
           </div>
-
-          {/* Barre progression */}
           <div>
             <div
               style={{
@@ -290,7 +281,7 @@ export default function TechnicianDrawer({ tech, onClose }) {
               <span
                 style={{ fontSize: "11px", color: "var(--text-secondary)" }}
               >
-                Taux de complétion
+                {t("technicians.drawer.completionRate")}
               </span>
               <span
                 style={{
@@ -333,10 +324,9 @@ export default function TechnicianDrawer({ tech, onClose }) {
           </div>
         </div>
 
-        {/* ── AUDITS RÉCENTS ─────────────────────────── */}
+        {/* Audits récents */}
         <div style={{ padding: "16px 20px", flex: 1 }}>
-          <SectionTitle>Audits récents</SectionTitle>
-
+          <SectionTitle>{t("technicians.drawer.recentAudits")}</SectionTitle>
           {tech.recentAudits?.length ? (
             tech.recentAudits.map((a, i) => (
               <div
@@ -373,9 +363,7 @@ export default function TechnicianDrawer({ tech, onClose }) {
                     {a.siteName || a.site?.name || "—"}
                   </div>
                   <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>
-                    {new Date(a.date || a.createdAt).toLocaleDateString(
-                      "fr-FR",
-                    )}
+                    {new Date(a.date || a.createdAt).toLocaleDateString()}
                   </div>
                 </div>
                 <span
@@ -392,7 +380,9 @@ export default function TechnicianDrawer({ tech, onClose }) {
                     color: a.status === "completed" ? "#4ADE80" : "#F59E0B",
                   }}
                 >
-                  {a.status === "completed" ? "Complété" : "En cours"}
+                  {a.status === "completed"
+                    ? t("technicians.drawer.completed")
+                    : t("technicians.drawer.inProgress")}
                 </span>
               </div>
             ))
@@ -429,7 +419,7 @@ export default function TechnicianDrawer({ tech, onClose }) {
                   textAlign: "center",
                 }}
               >
-                Aucun audit récent
+                {t("technicians.drawer.noRecentAudit")}
               </p>
             </div>
           )}
@@ -438,8 +428,6 @@ export default function TechnicianDrawer({ tech, onClose }) {
     </>
   );
 }
-
-// ── Composants utilitaires ──────────────────────────────────
 
 function SectionTitle({ children }) {
   return (

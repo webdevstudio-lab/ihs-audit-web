@@ -1,6 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { Plus, Users } from "lucide-react";
 
 export default function TechniciansHeader({ onCreateClick }) {
+  const { t } = useTranslation();
   return (
     <div
       style={{
@@ -35,7 +37,7 @@ export default function TechniciansHeader({ onCreateClick }) {
               margin: 0,
             }}
           >
-            Techniciens
+            {t("technicians.title")}
           </h1>
           <p
             style={{
@@ -46,11 +48,10 @@ export default function TechniciansHeader({ onCreateClick }) {
               margin: 0,
             }}
           >
-            Gestion des équipes terrain
+            {t("technicians.subtitle")}
           </p>
         </div>
       </div>
-
       <button
         onClick={onCreateClick}
         style={{
@@ -73,7 +74,7 @@ export default function TechniciansHeader({ onCreateClick }) {
         onMouseLeave={(e) => (e.currentTarget.style.background = "#E63329")}
       >
         <Plus size={15} />
-        Nouveau technicien
+        {t("technicians.newTech")}
       </button>
     </div>
   );

@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { usersApi } from "../../api/users.api.js";
 import { notify } from "../../utils/toast.jsx";
 import { useSocket } from "../../hooks/useSocket.js";
@@ -13,6 +14,7 @@ import TechnicianDrawer from "./components/TechnicianDrawer.jsx";
 import { Wifi, WifiOff } from "lucide-react";
 
 export default function TechniciansPage() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const { isConnected } = useSocket();
 
@@ -33,14 +35,18 @@ export default function TechniciansPage() {
     mutationFn: (tech) => usersApi.toggle(tech._id),
     onSuccess: (_, tech) => {
       qc.invalidateQueries(["technicians-list"]);
-      notify.success(`${tech.name} ${tech.isActive ? "désactivé" : "activé"}`);
+      const status = tech.isActive
+        ? t("technicians.toggleDeactivated")
+        : t("technicians.toggleActivated");
+      notify.success(
+        t("technicians.toggleSuccess", { name: tech.name, status }),
+      );
     },
-    onError: () => notify.error("Erreur lors du changement de statut"),
+    onError: () => notify.error(t("technicians.toggleError")),
   });
 
   const techs = useMemo(() => {
     let list = data?.data || [];
-
     if (search) {
       const q = search.toLowerCase();
       list = list.filter(
@@ -50,17 +56,14 @@ export default function TechniciansPage() {
           t.phone?.includes(q),
       );
     }
-
     if (filter === "active") list = list.filter((t) => t.isActive);
     if (filter === "inactive") list = list.filter((t) => !t.isActive);
     if (filter === "working") list = list.filter((t) => t.currentAudit);
-
     return list;
   }, [data, search, filter]);
 
   return (
     <div style={{ padding: "24px" }}>
-      {/* Indicateur socket */}
       <div
         style={{
           display: "flex",
@@ -74,14 +77,14 @@ export default function TechniciansPage() {
           <>
             <Wifi size={12} color="#4ADE80" />
             <span style={{ fontSize: "10px", color: "#4ADE80" }}>
-              Temps réel actif
+              {t("technicians.realtimeActive")}
             </span>
           </>
         ) : (
           <>
             <WifiOff size={12} color="#F59E0B" />
             <span style={{ fontSize: "10px", color: "#F59E0B" }}>
-              Polling 30s
+              {t("technicians.polling")}
             </span>
           </>
         )}

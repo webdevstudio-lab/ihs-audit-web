@@ -1,19 +1,21 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
-
-const FILTERS = [
-  { label: "Tous", value: "all" },
-  { label: "Actifs", value: "active" },
-  { label: "Inactifs", value: "inactive" },
-  { label: "En cours", value: "working" },
-];
 
 export default function TechniciansFilters({
   onSearch,
   onFilter,
   activeFilter,
 }) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
+
+  const FILTERS = [
+    { label: t("technicians.filters.all"), value: "all" },
+    { label: t("technicians.filters.active"), value: "active" },
+    { label: t("technicians.filters.inactive"), value: "inactive" },
+    { label: t("technicians.filters.working"), value: "working" },
+  ];
 
   function handleSearch(v) {
     setQuery(v);
@@ -30,7 +32,6 @@ export default function TechniciansFilters({
         flexWrap: "wrap",
       }}
     >
-      {/* Recherche */}
       <div
         style={{
           position: "relative",
@@ -52,7 +53,7 @@ export default function TechniciansFilters({
         />
         <input
           type="text"
-          placeholder="Rechercher nom, code, téléphone..."
+          placeholder={t("technicians.search")}
           value={query}
           onChange={(e) => handleSearch(e.target.value)}
           style={{
@@ -72,8 +73,6 @@ export default function TechniciansFilters({
           onBlur={(e) => (e.target.style.borderColor = "var(--border)")}
         />
       </div>
-
-      {/* Filtres */}
       <div style={{ display: "flex", gap: "6px" }}>
         {FILTERS.map(({ label, value }) => {
           const isActive = activeFilter === value;

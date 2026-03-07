@@ -1,165 +1,256 @@
-import { CheckCircle, Clock, AlertTriangle, Play } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-const STATUS_CONFIG = {
-  validated: {
-    icon: <CheckCircle size={12} />,
-    color: "#4ADE80",
-    label: "Validé",
-  },
-  submitted: { icon: <Clock size={12} />, color: "#A78BFA", label: "Soumis" },
-  in_progress: {
-    icon: <Play size={12} />,
-    color: "#F59E0B",
-    label: "En cours",
-  },
-  draft: { icon: <Clock size={12} />, color: "#6B7280", label: "Brouillon" },
-};
+export default function DashboardSidebar({ dashData, allSites, sitesWithGPS }) {
+  const { t } = useTranslation();
+  const g = dashData?.global || {};
 
-function timeAgo(date) {
-  const diff = Math.floor((Date.now() - new Date(date)) / 1000);
-  if (diff < 60) return `${diff}s`;
-  if (diff < 3600) return `${Math.floor(diff / 60)}min`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h`;
-  return `${Math.floor(diff / 86400)}j`;
-}
+  const MINI_KPIS = [
+    {
+      val: g.progressPercent != null ? `${g.progressPercent}%` : "—",
+      key: "progress",
+      color: "#4ADE80",
+    },
+    { val: g.criticalSites ?? "—", key: "critical", color: "#E63329" },
+    { val: g.activeTechniciansCount ?? "—", key: "teams", color: "#06B6D4" },
+    { val: g.completedAudits ?? "—", key: "completed", color: "#F59E0B" },
+  ];
 
-export default function DashboardActivity({ data }) {
-  const activities = data || [];
+  const CRIT_CFG = {
+    critical: { color: "#E63329" },
+    high: { color: "#F59E0B" },
+    normal: { color: "#4ADE80" },
+    excellent: { color: "#06B6D4" },
+  };
 
   return (
     <div
       style={{
         background: "var(--bg-card)",
-        border: "1px solid var(--border)",
-        borderRadius: "6px",
-        padding: "16px",
-        height: "100%",
+        borderRight: "1px solid var(--border)",
         display: "flex",
         flexDirection: "column",
+        overflow: "hidden",
+        position: "relative",
       }}
     >
-      <p
+      <div
         style={{
-          fontFamily: "'Space Grotesk', sans-serif",
-          fontSize: "12px",
-          fontWeight: 700,
-          color: "var(--text-primary)",
-          margin: "0 0 12px",
-          textTransform: "uppercase",
-          letterSpacing: "0.5px",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "2px",
+          height: "100%",
+          background: "linear-gradient(180deg, #E63329 0%, transparent 40%)",
+        }}
+      />
+
+      {/* Mini KPIs */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "7px",
+          padding: "12px 14px",
+          borderBottom: "1px solid var(--border)",
           flexShrink: 0,
         }}
       >
-        Activité terrain
-      </p>
-
-      <div
-        style={{
-          flex: 1,
-          overflowY: "auto",
-          display: "flex",
-          flexDirection: "column",
-          gap: "1px",
-        }}
-      >
-        {activities.length === 0 ? (
+        {MINI_KPIS.map(({ val, key, color }) => (
           <div
+            key={key}
             style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flex: 1,
-              color: "var(--text-muted)",
-              fontSize: "12px",
+              background: "var(--bg-elevated)",
+              border: "1px solid var(--border)",
+              borderRadius: "4px",
+              padding: "9px",
             }}
           >
-            Aucune activité récente
+            <div
+              style={{
+                fontFamily: "'Space Grotesk', sans-serif",
+                fontSize: "18px",
+                fontWeight: 700,
+                color,
+                lineHeight: 1,
+                marginBottom: "3px",
+              }}
+            >
+              {val}
+            </div>
+            <div
+              style={{
+                fontSize: "9px",
+                color: "var(--text-muted)",
+                textTransform: "uppercase",
+                letterSpacing: "0.8px",
+              }}
+            >
+              {t(`dashboard.sidebar.${key}`)}
+            </div>
           </div>
-        ) : (
-          activities.map((a, i) => {
-            const cfg = STATUS_CONFIG[a.status] || STATUS_CONFIG.draft;
-            return (
+        ))}
+      </div>
+
+      {/* Avancement zones */}
+      <div
+        style={{
+          padding: "12px 14px",
+          borderBottom: "1px solid var(--border)",
+          flexShrink: 0,
+        }}
+      >
+        <div
+          style={{
+            fontSize: "9px",
+            fontWeight: 700,
+            color: "var(--text-muted)",
+            textTransform: "uppercase",
+            letterSpacing: "2px",
+            marginBottom: "10px",
+          }}
+        >
+          {t("dashboard.sidebar.zoneProgress")}
+        </div>
+        {(dashData?.zones || [])
+          .filter((z) => z.total > 0)
+          .sort((a, b) => b.progress - a.progress)
+          .map((z) => (
+            <div key={z.zone} style={{ marginBottom: "8px" }}>
               <div
-                key={i}
                 style={{
                   display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "7px 8px",
-                  borderRadius: "4px",
-                  transition: "background 0.15s",
-                  cursor: "default",
+                  justifyContent: "space-between",
+                  marginBottom: "3px",
                 }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.background = "var(--bg-elevated)")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.background = "transparent")
-                }
               >
-                {/* Icône statut */}
-                <div
-                  style={{
-                    width: "24px",
-                    height: "24px",
-                    borderRadius: "50%",
-                    flexShrink: 0,
-                    background: `${cfg.color}18`,
-                    border: `1px solid ${cfg.color}33`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: cfg.color,
-                  }}
+                <span
+                  style={{ fontSize: "10px", color: "var(--text-secondary)" }}
                 >
-                  {cfg.icon}
-                </div>
-
-                {/* Contenu */}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div
-                    style={{
-                      fontSize: "11px",
-                      fontWeight: 600,
-                      color: "var(--text-primary)",
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    {a.site?.name || "—"}
-                  </div>
-                  <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>
-                    {a.technician?.name || "—"} · {a.site?.zone || ""}
-                  </div>
-                </div>
-
-                {/* Score + temps */}
-                <div style={{ textAlign: "right", flexShrink: 0 }}>
-                  {a.globalScore != null && (
-                    <div
+                  {t(`sites.zones.${z.zone}Short`, {
+                    defaultValue: t(`sites.zones.${z.zone}`, {
+                      defaultValue: z.zone,
+                    }),
+                  })}
+                </span>
+                <div
+                  style={{ display: "flex", gap: "6px", alignItems: "center" }}
+                >
+                  {z.critical > 0 && (
+                    <span
                       style={{
-                        fontSize: "11px",
+                        fontSize: "9px",
+                        color: "#E63329",
                         fontWeight: 700,
-                        color:
-                          a.globalScore > 70
-                            ? "#4ADE80"
-                            : a.globalScore > 40
-                              ? "#F59E0B"
-                              : "#E63329",
                       }}
                     >
-                      {a.globalScore}
-                    </div>
+                      {z.critical}⚠
+                    </span>
                   )}
-                  <div style={{ fontSize: "9px", color: "var(--text-muted)" }}>
-                    {timeAgo(a.updatedAt)}
-                  </div>
+                  <span
+                    style={{
+                      fontSize: "10px",
+                      fontWeight: 700,
+                      color:
+                        z.progress > 70
+                          ? "#4ADE80"
+                          : z.progress > 40
+                            ? "#F59E0B"
+                            : "#E63329",
+                    }}
+                  >
+                    {z.progress}%
+                  </span>
                 </div>
               </div>
-            );
-          })
-        )}
+              <div
+                style={{
+                  height: "3px",
+                  background: "var(--bg-elevated)",
+                  borderRadius: "2px",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    borderRadius: "2px",
+                    width: `${z.progress}%`,
+                    background:
+                      z.progress > 70
+                        ? "#4ADE80"
+                        : z.progress > 40
+                          ? "#F59E0B"
+                          : "#E63329",
+                    transition: "width 1.5s ease",
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+      </div>
+
+      {/* Matrice criticité */}
+      <div style={{ padding: "12px 14px" }}>
+        <div
+          style={{
+            fontSize: "9px",
+            fontWeight: 700,
+            color: "var(--text-muted)",
+            textTransform: "uppercase",
+            letterSpacing: "2px",
+            marginBottom: "10px",
+          }}
+        >
+          {t("dashboard.sidebar.criticalityMatrix")}
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "6px",
+          }}
+        >
+          {(dashData?.criticality || [])
+            .filter((c) => CRIT_CFG[c.level])
+            .map((c) => {
+              const cfg = CRIT_CFG[c.level];
+              return (
+                <div
+                  key={c.level}
+                  style={{
+                    background: "var(--bg-elevated)",
+                    border: "1px solid var(--border)",
+                    borderTop: `2px solid ${cfg.color}`,
+                    borderRadius: "3px",
+                    padding: "10px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "22px",
+                      fontWeight: 700,
+                      color: cfg.color,
+                      lineHeight: 1,
+                    }}
+                  >
+                    {c.count}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "9px",
+                      color: "var(--text-muted)",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.8px",
+                      marginTop: "3px",
+                    }}
+                  >
+                    {t(`dashboard.sidebar.criticality.${c.level}`)}
+                  </div>
+                </div>
+              );
+            })}
+        </div>
       </div>
     </div>
   );

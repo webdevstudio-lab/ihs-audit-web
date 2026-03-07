@@ -1,0 +1,466 @@
+{
+  "nav": {
+    "label": "التنقل",
+    "dashboard": "لوحة التحكم",
+    "sites": "مواقع الاتصالات",
+    "audits": "التدقيقات النشطة",
+    "technicians": "الفنيون",
+    "stats": "الإحصائيات"
+  },
+  "sidebar": {
+    "stats": {
+      "progress": "التقدم",
+      "critical": "حرجة",
+      "teams": "الفرق",
+      "completed": "مكتملة"
+    }
+  },
+  "topbar": {
+    "pages": {
+      "/": {
+        "title": "لوحة التحكم",
+        "subtitle": "نظرة عامة على شبكة الاتصالات"
+      },
+      "/sites": { "title": "المواقع", "subtitle": "إدارة مواقع الاتصالات" },
+      "/audits": {
+        "title": "التدقيقات",
+        "subtitle": "متابعة التدقيقات الميدانية"
+      },
+      "/technicians": { "title": "الفنيون", "subtitle": "إدارة الفرق" },
+      "/stats": { "title": "الإحصائيات", "subtitle": "التحليلات والتقارير" }
+    },
+    "searchPlaceholder": "البحث عن موقع أو تدقيق...",
+    "live": "مباشر",
+    "notifications": "الإشعارات",
+    "liveFeed": "البث المباشر"
+  },
+  "profile": {
+    "logout": "تسجيل الخروج",
+    "logoutSuccess": "تم تسجيل الخروج بنجاح"
+  },
+  "map": {
+    "allSites": "الكل",
+    "critical": "⚠ حرج",
+    "inProgress": "● قيد التنفيذ",
+    "pending": "◌ في الانتظار",
+    "completed": "✓ مكتمل",
+    "filters": "فلاتر",
+    "search": "موقع، رمز، مدينة...",
+    "equipment": "المعدات",
+    "brand": "العلامة التجارية",
+    "condition": "الحالة",
+    "allEquipments": "جميع المعدات",
+    "allBrands": "جميع العلامات",
+    "allConditions": "أي حالة",
+    "resetFilters": "✕ إعادة تعيين جميع الفلاتر",
+    "sitesDisplayed": "موقع معروض",
+    "noGps": "بدون GPS",
+    "statusTitle": "حالة المواقع",
+    "loading": "⏳ جارٍ التحميل...",
+    "noSite": "لا يوجد موقع",
+    "siteCount": "{{count}} موقع"
+  },
+  "tooltip": {
+    "zone": "المنطقة",
+    "priority": "الأولوية",
+    "typology": "النوع",
+    "config": "الإعداد",
+    "type": "النوع",
+    "aiScore": "نقاط الذكاء الاصطناعي",
+    "notAudited": "لم يتم التدقيق",
+    "viewReport": "عرض التقرير ←",
+    "locked": "مثبت — انقر في مكان آخر للإغلاق"
+  },
+  "connection": {
+    "internetLost": "انقطع الاتصال بالإنترنت",
+    "internetDesc": "جهازك غير متصل بالإنترنت. تحقق من شبكة Wi-Fi أو كابل الإيثرنت.",
+    "serverDown": "الخادم غير متاح",
+    "serverDesc": "خادم IHS Towers لا يستجيب. قد يكون في وضع الصيانة أو قاعدة البيانات غير متاحة.",
+    "internet": "الإنترنت",
+    "api": "واجهة برمجية / الخادم",
+    "database": "قاعدة البيانات",
+    "operational": "● يعمل",
+    "offline": "● غير متصل",
+    "retry": "إعادة المحاولة",
+    "checking": "جارٍ التحقق...",
+    "networkTag": "الشبكة",
+    "serverTag": "الخادم"
+  },
+  "language": {
+    "label": "Langue / Language"
+  },
+  "common": {
+    "reset": "✕ إعادة تعيين",
+    "close": "×",
+    "loading": "جارٍ التحميل...",
+    "error": "خطأ",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "search": "بحث",
+    "appName": "iPT PowerTech",
+    "appSubtitle": "ذكاء التدقيق"
+  },
+  "technicians": {
+    "title": "الفنيون",
+    "subtitle": "إدارة فرق الميدان",
+    "newTech": "فني جديد",
+    "realtimeActive": "الوقت الفعلي نشط",
+    "polling": "استطلاع كل 30 ثانية",
+    "loading": "جارٍ تحميل الفنيين...",
+    "count_one": "{{count}} فني",
+    "count_other": "{{count}} فنيين",
+    "noTech": "لا يوجد فنيون",
+    "noTechHint": "أنشئ أول فني بالنقر على الزر أعلاه",
+    "search": "البحث بالاسم أو الرمز أو الهاتف...",
+    "filters": {
+      "all": "الكل",
+      "active": "النشطون",
+      "inactive": "غير النشطين",
+      "working": "قيد العمل"
+    },
+    "table": {
+      "technician": "الفني",
+      "code": "الرمز",
+      "phone": "الهاتف",
+      "zone": "المنطقة",
+      "audits": "التدقيقات",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "stats": {
+      "total": "الإجمالي",
+      "active": "النشطون",
+      "inactive": "غير النشطين",
+      "working": "قيد التدقيق"
+    },
+    "status": {
+      "active": "● نشط",
+      "inactive": "○ غير نشط"
+    },
+    "zones": {
+      "lagune1": "Lagune 1 — Abidjan Est",
+      "lagune2": "Lagune 2 — Abidjan Ouest",
+      "south": "Zone Sud",
+      "east": "Zone Est",
+      "west": "Zone Ouest",
+      "center": "Zone Centre",
+      "north": "Zone Nord",
+      "lagune1Short": "Lagune 1",
+      "lagune2Short": "Lagune 2",
+      "unassigned": "Non assigné"
+    },
+    "actions": {
+      "view": "عرض التفاصيل",
+      "edit": "تعديل",
+      "code": "رمز الوصول",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "createdOn": "أُنشئ في",
+    "modal": {
+      "createTitle": "فني جديد",
+      "editTitle": "تعديل الفني",
+      "editSubtitle": "تعديل {{name}}",
+      "generatingCode": "جارٍ توليد الرمز...",
+      "autoCode": "الرمز المعين تلقائيًا:",
+      "nameLabel": "الاسم الكامل *",
+      "namePlaceholder": "مثال: كوفي ديالو",
+      "phoneLabel": "الهاتف",
+      "phonePlaceholder": "+225 07 00 00 00 00",
+      "zoneLabel": "منطقة التدخل",
+      "zoneSelect": "اختر منطقة",
+      "cancel": "إلغاء",
+      "saving": "جارٍ الحفظ...",
+      "update": "تحديث",
+      "create": "إنشاء الفني",
+      "successCreate": "تم إنشاء الفني",
+      "successUpdate": "تم تحديث الفني",
+      "errorCreate": "خطأ أثناء الإنشاء",
+      "errorName": "الاسم مطلوب (الحد الأدنى حرفان)",
+      "errorCode": "رمز الفني غير متاح، يرجى المحاولة مجدداً"
+    },
+    "codeModal": {
+      "title": "رمز الوصول",
+      "newPassword": "كلمة المرور الجديدة",
+      "newPasswordPlaceholder": "رمز الوصول الجديد",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "confirmPlaceholder": "أعد إدخال رمز الوصول",
+      "mismatch": "كلمتا المرور غير متطابقتين",
+      "cancel": "إلغاء",
+      "updating": "جارٍ التحديث...",
+      "update": "تحديث",
+      "successUpdate": "تم تحديث رمز الوصول لـ {{name}}",
+      "errorEmpty": "أدخل كلمة مرور جديدة",
+      "errorMin": "6 أحرف على الأقل",
+      "errorMismatch": "كلمتا المرور غير متطابقتين",
+      "errorUpdate": "خطأ أثناء التحديث"
+    },
+    "drawer": {
+      "information": "المعلومات",
+      "performance": "الأداء",
+      "recentAudits": "التدقيقات الأخيرة",
+      "phone": "الهاتف",
+      "zone": "المنطقة",
+      "createdAt": "أُنشئ في",
+      "completionRate": "معدل الإتمام",
+      "noRecentAudit": "لا توجد تدقيقات حديثة",
+      "completed": "مكتمل",
+      "inProgress": "قيد التنفيذ",
+      "perf": {
+        "total": "إجمالي التدقيقات",
+        "completed": "المكتملة",
+        "inProgress": "قيد التنفيذ",
+        "critical": "الحرجة"
+      }
+    },
+    "toggleSuccess": "{{name}} {{status}}",
+    "toggleActivated": "مُفعَّل",
+    "toggleDeactivated": "مُعطَّل",
+    "toggleError": "خطأ في تغيير الحالة"
+  },
+  "sites": {
+    "title": "مواقع الاتصالات",
+    "subtitle": "إدارة محفظة المواقع",
+    "newSite": "موقع جديد",
+    "realtimeActive": "الوقت الفعلي نشط",
+    "polling": "استطلاع كل 30 ثانية",
+    "viewTable": "☰ جدول",
+    "viewGrid": "⊞ شبكة",
+    "loading": "جارٍ تحميل المواقع...",
+    "loadingShort": "جارٍ التحميل...",
+    "count_one": "{{count}} موقع",
+    "count_other": "{{count}} مواقع",
+    "noSite": "لا توجد مواقع",
+    "noSiteHint": "أنشئ أول موقع أو عدّل الفلاتر",
+    "search": "اسم، رمز، مدينة...",
+    "editSite": "تعديل هذا الموقع",
+    "stats": {
+      "total": "إجمالي المواقع",
+      "pending": "في الانتظار",
+      "inProgress": "قيد التنفيذ",
+      "completed": "مكتملة",
+      "critical": "حرجة"
+    },
+    "filters": {
+      "allZones": "جميع المناطق",
+      "allClients": "جميع العملاء",
+      "allPriorities": "جميع الأولويات",
+      "allTypologies": "جميع الأنواع",
+      "statuses": {
+        "all": "الكل",
+        "pending": "في الانتظار",
+        "in_progress": "قيد التنفيذ",
+        "completed": "مكتملة",
+        "critical": "حرجة"
+      }
+    },
+    "table": {
+      "site": "الموقع",
+      "zone": "المنطقة",
+      "clients": "العملاء",
+      "typology": "النوع",
+      "configType": "الإعداد/النوع",
+      "priority": "الأولوية",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "view": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "detail": "تفاصيل",
+      "modify": "تعديل"
+    },
+    "zones": {
+      "lagune1": "بحيرة 1 — أبيدجان الشرق",
+      "lagune2": "بحيرة 2 — أبيدجان الغرب",
+      "south": "المنطقة الجنوبية",
+      "east": "المنطقة الشرقية",
+      "west": "المنطقة الغربية",
+      "center": "المنطقة الوسطى",
+      "north": "المنطقة الشمالية"
+    },
+    "access": {
+      "easy": "سهل — طريق معبّد",
+      "moderate": "متوسط — مسار ترابي",
+      "difficult": "صعب — مسار متدهور",
+      "very_hard": "صعب جداً — يتطلب 4×4",
+      "blocked": "مغلق / محجوب"
+    },
+    "drawer": {
+      "classification": "التصنيف",
+      "localisation": "الموقع الجغرافي",
+      "access": "الوصول إلى الموقع",
+      "contacts": "جهات الاتصال في الموقع",
+      "notes": "ملاحظات",
+      "typology": "النوع",
+      "configuration": "الإعداد",
+      "siteType": "نوع الموقع",
+      "priority": "الأولوية",
+      "city": "المدينة",
+      "region": "المنطقة",
+      "zone": "المنطقة",
+      "address": "العنوان",
+      "gps": "إحداثيات GPS",
+      "accessLevel": "المستوى",
+      "keys": "المفاتيح",
+      "accessNotes": "ملاحظات"
+    },
+    "modal": {
+      "createTitle": "موقع جديد",
+      "editTitle": "تعديل الموقع",
+      "createSubtitle": "أدخل معلومات الموقع",
+      "classification": "التصنيف",
+      "cancel": "إلغاء",
+      "saving": "جارٍ الحفظ...",
+      "update": "تحديث",
+      "create": "إنشاء الموقع",
+      "successCreate": "تم إنشاء الموقع بنجاح",
+      "successUpdate": "تم تحديث الموقع",
+      "errorSave": "خطأ أثناء الحفظ",
+      "errorCode": "الرمز مطلوب",
+      "errorName": "الاسم مطلوب",
+      "errorCity": "المدينة مطلوبة",
+      "errorClient": "مطلوب عميل واحد على الأقل",
+      "fields": {
+        "code": "الرمز *",
+        "name": "اسم الموقع *",
+        "city": "المدينة *",
+        "region": "المنطقة",
+        "zone": "المنطقة",
+        "address": "العنوان",
+        "lat": "خط العرض",
+        "lng": "خط الطول",
+        "clients": "العملاء *",
+        "typology": "النوع الطاقوي",
+        "configuration": "الإعداد",
+        "siteType": "نوع الموقع",
+        "priority": "الأولوية",
+        "accessLevel": "مستوى الوصول",
+        "notes": "ملاحظات",
+        "zoneSelect": "اختر منطقة",
+        "select": "اختر",
+        "notesPlaceholder": "معلومات إضافية..."
+      }
+    },
+    "delete": {
+      "title": "حذف الموقع",
+      "subtitle": "أنت على وشك حذف الموقع:",
+      "code": "الرمز",
+      "warning": "⚠️ هذا الإجراء لا يمكن التراجع عنه. ستصبح جميع عمليات التدقيق المرتبطة بلا مرجع.",
+      "cancel": "إلغاء",
+      "deleting": "جارٍ الحذف...",
+      "confirm": "تأكيد الحذف",
+      "success": "تم حذف الموقع {{code}}",
+      "error": "خطأ أثناء الحذف"
+    }
+  },
+  "dashboard": {
+    "realtimeActive": "الوقت الفعلي نشط",
+    "polling": "استطلاع كل 30 ثانية",
+    "statusBar": {
+      "apiConnected": "واجهة برمجية متصلة",
+      "websocketLive": "WebSocket مباشر",
+      "polling": "استطلاع كل 30 ثانية",
+      "activeTechs": "{{count}} فني نشط",
+      "geolocalized": "{{gps}}/{{total}} موقع محدد جغرافياً",
+      "noGps": "{{count}} بدون GPS",
+      "footer": "IPT POWERTECH GROUP · منصة ذكاء التدقيق · v2.1.0"
+    },
+    "kpi": {
+      "totalSites": "إجمالي المواقع",
+      "completedAudits": "تدقيقات مُعتمدة",
+      "inProgress": "قيد التنفيذ",
+      "submitted": "في انتظار التحقق",
+      "critical": "مواقع حرجة",
+      "activeTechs": "فنيون نشطون"
+    },
+    "rightPanel": {
+      "globalProgress": "التقدم العام",
+      "details": "التفاصيل ←",
+      "sitesCompleted": "{{completed}} / {{total}} موقع مكتمل",
+      "weeklyCompleted": "↑ +{{count}} هذا الأسبوع",
+      "criticalityMatrix": "مصفوفة الحرجية بالذكاء الاصطناعي",
+      "liveFeed": "البث الميداني المباشر",
+      "realtime": "وقت فعلي",
+      "polling": "استطلاع",
+      "viewAll": "عرض الكل ←",
+      "noActivity": "لا توجد نشاطات حديثة",
+      "criticality": {
+        "critical": "حرج",
+        "high": "مرتفع",
+        "normal": "عادي",
+        "excellent": "ممتاز"
+      },
+      "status": {
+        "validated": "مُعتمد",
+        "submitted": "مُقدَّم",
+        "in_progress": "قيد التنفيذ",
+        "draft": "مسودة",
+        "pending": "في الانتظار"
+      }
+    },
+    "sidebar": {
+      "progress": "التقدم",
+      "critical": "حرجة",
+      "teams": "الفرق",
+      "completed": "مكتملة",
+      "zoneProgress": "تقدم المناطق",
+      "criticalityMatrix": "مصفوفة الحرجية",
+      "criticality": {
+        "critical": "حرج",
+        "high": "مرتفع",
+        "normal": "عادي",
+        "excellent": "ممتاز"
+      }
+    },
+    "activity": {
+      "title": "النشاط الميداني",
+      "noActivity": "لا توجد نشاطات حديثة",
+      "pts": "نقطة"
+    },
+    "criticality": {
+      "title": "مصفوفة الحرجية",
+      "labels": {
+        "excellent": "ممتاز",
+        "normal": "عادي",
+        "elevated": "مرتفع",
+        "high": "عالٍ",
+        "critical": "حرج",
+        "unknown": "غير معروف"
+      },
+      "tooltip": "تدقيقات"
+    },
+    "map": {
+      "filters": "⚙ فلاتر",
+      "filtersOpen": "▲",
+      "filtersClosed": "▼",
+      "resetFilters": "✕ إعادة تعيين",
+      "resetAll": "✕ إعادة تعيين جميع الفلاتر",
+      "search": "موقع، رمز، مدينة...",
+      "statusTitle": "حالة المواقع",
+      "sitesDisplayed_one": "📍 {{count}} موقع معروض",
+      "sitesDisplayed_other": "📍 {{count}} مواقع معروضة",
+      "noGps": "⚠ {{count}} بدون GPS",
+      "loading": "⏳ جارٍ التحميل...",
+      "noSite": "لا يوجد موقع",
+      "siteCount_one": "✓ {{count}} موقع",
+      "siteCount_other": "✓ {{count}} موقع",
+      "allBrands": "جميع العلامات",
+      "labels": {
+        "client": "العميل",
+        "zone": "المنطقة",
+        "typology": "النوع",
+        "config": "الإعداد",
+        "type": "النوع",
+        "equipment": "🔧 المعدات",
+        "brand": "العلامة التجارية",
+        "condition": "الحالة"
+      }
+    }
+  }
+}

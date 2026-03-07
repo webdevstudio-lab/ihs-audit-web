@@ -1,0 +1,463 @@
+{
+  "nav": {
+    "label": "Navigation",
+    "dashboard": "Dashboard",
+    "sites": "Sites télécom",
+    "audits": "Audits actifs",
+    "technicians": "Techniciens",
+    "stats": "Statistiques"
+  },
+  "sidebar": {
+    "stats": {
+      "progress": "Avancement",
+      "critical": "Critiques",
+      "teams": "Équipes",
+      "completed": "Complétés"
+    }
+  },
+  "topbar": {
+    "pages": {
+      "/": { "title": "Dashboard", "subtitle": "Vue globale du parc telecom" },
+      "/sites": { "title": "Sites", "subtitle": "Gestion des sites telecom" },
+      "/audits": { "title": "Audits", "subtitle": "Suivi des audits terrain" },
+      "/technicians": {
+        "title": "Techniciens",
+        "subtitle": "Gestion des équipes"
+      },
+      "/stats": { "title": "Statistiques", "subtitle": "Analyses et rapports" }
+    },
+    "searchPlaceholder": "Rechercher un site, audit...",
+    "live": "LIVE",
+    "notifications": "Notifications",
+    "liveFeed": "Live Feed"
+  },
+  "profile": {
+    "logout": "Déconnexion",
+    "logoutSuccess": "Déconnexion réussie"
+  },
+  "map": {
+    "allSites": "Tous",
+    "critical": "⚠ Critiques",
+    "inProgress": "● En cours",
+    "pending": "◌ En attente",
+    "completed": "✓ Complétés",
+    "filters": "Filtres",
+    "search": "Site, code, ville...",
+    "equipment": "Équipement",
+    "brand": "Marque",
+    "condition": "État",
+    "allEquipments": "Tous équipements",
+    "allBrands": "Toutes marques",
+    "allConditions": "Tout état",
+    "resetFilters": "✕ Réinitialiser tous les filtres",
+    "sitesDisplayed": "site(s) affiché(s)",
+    "noGps": "sans GPS",
+    "statusTitle": "Statut sites",
+    "loading": "⏳ Chargement...",
+    "noSite": "Aucun site",
+    "siteCount": "{{count}} site(s)"
+  },
+  "tooltip": {
+    "zone": "Zone",
+    "priority": "Priorité",
+    "typology": "Typologie",
+    "config": "Config",
+    "type": "Type",
+    "aiScore": "Score IA",
+    "notAudited": "Non audité",
+    "viewReport": "Voir le rapport →",
+    "locked": "Verrouillé — cliquer ailleurs pour fermer"
+  },
+  "connection": {
+    "internetLost": "Connexion Internet perdue",
+    "internetDesc": "Votre appareil n'est plus connecté à Internet. Vérifiez votre réseau Wi-Fi ou câble Ethernet.",
+    "serverDown": "Serveur API inaccessible",
+    "serverDesc": "Le serveur IHS Towers ne répond pas. Il peut être en maintenance ou la base de données est indisponible.",
+    "internet": "Internet",
+    "api": "API / Serveur",
+    "database": "Base de données",
+    "operational": "● Opérationnel",
+    "offline": "● Hors ligne",
+    "retry": "Réessayer maintenant",
+    "checking": "Vérification en cours…",
+    "networkTag": "RÉSEAU",
+    "serverTag": "SERVEUR"
+  },
+  "language": {
+    "label": "Langue / Language"
+  },
+  "common": {
+    "reset": "✕ Reset",
+    "close": "×",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "search": "Rechercher",
+    "appName": "iPT PowerTech",
+    "appSubtitle": "Audit Intelligence"
+  },
+  "technicians": {
+    "title": "Techniciens",
+    "subtitle": "Gestion des équipes terrain",
+    "newTech": "Nouveau technicien",
+    "realtimeActive": "Temps réel actif",
+    "polling": "Polling 30s",
+    "loading": "Chargement des techniciens...",
+    "count_one": "{{count}} technicien",
+    "count_other": "{{count}} techniciens",
+    "noTech": "Aucun technicien",
+    "noTechHint": "Créez votre premier technicien en cliquant sur le bouton ci-dessus",
+    "search": "Rechercher nom, code, téléphone...",
+    "filters": {
+      "all": "Tous",
+      "active": "Actifs",
+      "inactive": "Inactifs",
+      "working": "En cours"
+    },
+    "table": {
+      "technician": "Technicien",
+      "code": "Code",
+      "phone": "Téléphone",
+      "zone": "Zone",
+      "audits": "Audits",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "stats": {
+      "total": "Total",
+      "active": "Actifs",
+      "inactive": "Inactifs",
+      "working": "En audit"
+    },
+    "status": {
+      "active": "● Actif",
+      "inactive": "○ Inactif"
+    },
+    "zones": {
+      "lagune1": "Lagune 1 — Abidjan Est",
+      "lagune2": "Lagune 2 — Abidjan Ouest",
+      "south": "Zone Sud",
+      "east": "Zone Est",
+      "west": "Zone Ouest",
+      "center": "Zone Centre",
+      "north": "Zone Nord",
+      "lagune1Short": "Lagune 1",
+      "lagune2Short": "Lagune 2",
+      "unassigned": "Non assigné"
+    },
+    "actions": {
+      "view": "Voir détail",
+      "edit": "Modifier",
+      "code": "Code d'accès",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "createdOn": "Créé le",
+    "modal": {
+      "createTitle": "Nouveau technicien",
+      "editTitle": "Modifier le technicien",
+      "editSubtitle": "Modification de {{name}}",
+      "generatingCode": "Génération du code...",
+      "autoCode": "Code attribué automatiquement :",
+      "nameLabel": "Nom complet *",
+      "namePlaceholder": "Ex: Kofi Diallo",
+      "phoneLabel": "Téléphone",
+      "phonePlaceholder": "+225 07 00 00 00 00",
+      "zoneLabel": "Zone d'intervention",
+      "zoneSelect": "Sélectionner une zone",
+      "cancel": "Annuler",
+      "saving": "Enregistrement...",
+      "update": "Mettre à jour",
+      "create": "Créer le technicien",
+      "successCreate": "Technicien créé",
+      "successUpdate": "Technicien mis à jour",
+      "errorCreate": "Erreur lors de la création",
+      "errorName": "Le nom est obligatoire (min 2 caractères)",
+      "errorCode": "Code technicien non disponible, réessayez"
+    },
+    "codeModal": {
+      "title": "Code d'accès",
+      "newPassword": "Nouveau mot de passe",
+      "newPasswordPlaceholder": "Nouveau code d'accès",
+      "confirmPassword": "Confirmer le mot de passe",
+      "confirmPlaceholder": "Répétez le code d'accès",
+      "mismatch": "Les mots de passe ne correspondent pas",
+      "cancel": "Annuler",
+      "updating": "Mise à jour...",
+      "update": "Mettre à jour",
+      "successUpdate": "Code d'accès mis à jour pour {{name}}",
+      "errorEmpty": "Saisissez un nouveau mot de passe",
+      "errorMin": "Minimum 6 caractères",
+      "errorMismatch": "Les mots de passe ne correspondent pas",
+      "errorUpdate": "Erreur lors de la mise à jour"
+    },
+    "drawer": {
+      "information": "Informations",
+      "performance": "Performance",
+      "recentAudits": "Audits récents",
+      "phone": "Téléphone",
+      "zone": "Zone",
+      "createdAt": "Créé le",
+      "completionRate": "Taux de complétion",
+      "noRecentAudit": "Aucun audit récent",
+      "completed": "Complété",
+      "inProgress": "En cours",
+      "perf": {
+        "total": "Total audits",
+        "completed": "Complétés",
+        "inProgress": "En cours",
+        "critical": "Critiques"
+      }
+    },
+    "toggleSuccess": "{{name}} {{status}}",
+    "toggleActivated": "activé",
+    "toggleDeactivated": "désactivé",
+    "toggleError": "Erreur lors du changement de statut"
+  },
+  "sites": {
+    "title": "Sites télécom",
+    "subtitle": "Gestion du parc de sites",
+    "newSite": "Nouveau site",
+    "realtimeActive": "Temps réel actif",
+    "polling": "Polling 30s",
+    "viewTable": "☰ Table",
+    "viewGrid": "⊞ Grille",
+    "loading": "Chargement des sites...",
+    "loadingShort": "Chargement...",
+    "count_one": "{{count}} site",
+    "count_other": "{{count}} sites",
+    "noSite": "Aucun site trouvé",
+    "noSiteHint": "Créez votre premier site ou modifiez les filtres",
+    "search": "Nom, code, ville...",
+    "editSite": "Modifier ce site",
+    "stats": {
+      "total": "Total sites",
+      "pending": "En attente",
+      "inProgress": "En cours",
+      "completed": "Complétés",
+      "critical": "Critiques"
+    },
+    "filters": {
+      "allZones": "Toutes zones",
+      "allClients": "Tous clients",
+      "allPriorities": "Toutes priorités",
+      "allTypologies": "Toutes typologies",
+      "statuses": {
+        "all": "Tous",
+        "pending": "En attente",
+        "in_progress": "En cours",
+        "completed": "Complétés",
+        "critical": "Critiques"
+      }
+    },
+    "table": {
+      "site": "Site",
+      "zone": "Zone",
+      "clients": "Clients",
+      "typology": "Typologie",
+      "configType": "Config/Type",
+      "priority": "Priorité",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "Voir détail",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "detail": "Détail",
+      "modify": "Modifier"
+    },
+    "zones": {
+      "lagune1": "Lagune 1 — Abidjan Est",
+      "lagune2": "Lagune 2 — Abidjan Ouest",
+      "south": "Zone Sud",
+      "east": "Zone Est",
+      "west": "Zone Ouest",
+      "center": "Zone Centre",
+      "north": "Zone Nord"
+    },
+    "access": {
+      "easy": "Facile — Route bitumée",
+      "moderate": "Modéré — Piste carrossable",
+      "difficult": "Difficile — Piste dégradée",
+      "very_hard": "Très difficile — 4x4 requis",
+      "blocked": "Bloqué / Fermé"
+    },
+    "drawer": {
+      "classification": "Classification",
+      "localisation": "Localisation",
+      "access": "Accès au site",
+      "contacts": "Contacts sur site",
+      "notes": "Notes",
+      "typology": "Typologie",
+      "configuration": "Configuration",
+      "siteType": "Type de site",
+      "priority": "Priorité",
+      "city": "Ville",
+      "region": "Région",
+      "zone": "Zone",
+      "address": "Adresse",
+      "gps": "GPS",
+      "accessLevel": "Niveau",
+      "keys": "Clés",
+      "accessNotes": "Notes"
+    },
+    "modal": {
+      "createTitle": "Nouveau site",
+      "editTitle": "Modifier le site",
+      "createSubtitle": "Remplissez les informations du site",
+      "classification": "Classification",
+      "cancel": "Annuler",
+      "saving": "Enregistrement...",
+      "update": "Mettre à jour",
+      "create": "Créer le site",
+      "successCreate": "Site créé avec succès",
+      "successUpdate": "Site mis à jour",
+      "errorSave": "Erreur lors de la sauvegarde",
+      "errorCode": "Le code est obligatoire",
+      "errorName": "Le nom est obligatoire",
+      "errorCity": "La ville est obligatoire",
+      "errorClient": "Au moins un client requis",
+      "fields": {
+        "code": "Code *",
+        "name": "Nom du site *",
+        "city": "Ville *",
+        "region": "Région",
+        "zone": "Zone",
+        "address": "Adresse",
+        "lat": "Latitude",
+        "lng": "Longitude",
+        "clients": "Clients *",
+        "typology": "Typologie énergétique",
+        "configuration": "Configuration",
+        "siteType": "Type de site",
+        "priority": "Priorité",
+        "accessLevel": "Niveau d'accès",
+        "notes": "Notes",
+        "zoneSelect": "Sélectionner une zone",
+        "select": "Sélectionner",
+        "notesPlaceholder": "Informations complémentaires..."
+      }
+    },
+    "delete": {
+      "title": "Supprimer le site",
+      "subtitle": "Vous êtes sur le point de supprimer le site :",
+      "code": "Code",
+      "warning": "⚠️ Cette action est irréversible. Tous les audits associés seront orphelins.",
+      "cancel": "Annuler",
+      "deleting": "Suppression...",
+      "confirm": "Confirmer la suppression",
+      "success": "Site {{code}} supprimé",
+      "error": "Erreur lors de la suppression"
+    }
+  },
+  "dashboard": {
+    "realtimeActive": "Temps réel actif",
+    "polling": "Polling 30s",
+    "statusBar": {
+      "apiConnected": "API connectée",
+      "websocketLive": "WebSocket live",
+      "polling": "Polling 30s",
+      "activeTechs": "{{count}} techniciens actifs",
+      "geolocalized": "{{gps}}/{{total}} sites géolocalisés",
+      "noGps": "{{count}} sans GPS",
+      "footer": "IPT POWERTECH GROUP · AUDIT INTELLIGENCE PLATFORM · v2.1.0"
+    },
+    "kpi": {
+      "totalSites": "Sites total",
+      "completedAudits": "Audits validés",
+      "inProgress": "En cours",
+      "submitted": "En attente validation",
+      "critical": "Sites critiques",
+      "activeTechs": "Techniciens actifs"
+    },
+    "rightPanel": {
+      "globalProgress": "Avancement Global",
+      "details": "Détails →",
+      "sitesCompleted": "{{completed}} / {{total}} sites complétés",
+      "weeklyCompleted": "↑ +{{count}} cette semaine",
+      "criticalityMatrix": "Matrice Criticité IA",
+      "liveFeed": "Flux Terrain Live",
+      "realtime": "temps réel",
+      "polling": "polling",
+      "viewAll": "Tout voir →",
+      "noActivity": "Aucune activité récente",
+      "criticality": {
+        "critical": "Critique",
+        "high": "Élevé",
+        "normal": "Normal",
+        "excellent": "Excellent"
+      },
+      "status": {
+        "validated": "Validé",
+        "submitted": "Soumis",
+        "in_progress": "En cours",
+        "draft": "Brouillon",
+        "pending": "En attente"
+      }
+    },
+    "sidebar": {
+      "progress": "Avancement",
+      "critical": "Critiques",
+      "teams": "Équipes",
+      "completed": "Complétés",
+      "zoneProgress": "Avancement zones",
+      "criticalityMatrix": "Matrice Criticité",
+      "criticality": {
+        "critical": "Critique",
+        "high": "Élevé",
+        "normal": "Normal",
+        "excellent": "Excellent"
+      }
+    },
+    "activity": {
+      "title": "Activité terrain",
+      "noActivity": "Aucune activité récente",
+      "pts": "pts"
+    },
+    "criticality": {
+      "title": "Matrice criticité",
+      "labels": {
+        "excellent": "Excellent",
+        "normal": "Normal",
+        "elevated": "Élevé",
+        "high": "Haut",
+        "critical": "Critique",
+        "unknown": "Inconnu"
+      },
+      "tooltip": "Audits"
+    },
+    "map": {
+      "filters": "⚙ Filtres",
+      "filtersOpen": "▲",
+      "filtersClosed": "▼",
+      "resetFilters": "✕ Reset",
+      "resetAll": "✕ Réinitialiser tous les filtres",
+      "search": "Site, code, ville...",
+      "statusTitle": "Statut sites",
+      "sitesDisplayed_one": "📍 {{count}} site affiché",
+      "sitesDisplayed_other": "📍 {{count}} sites affichés",
+      "noGps": "⚠ {{count}} sans GPS",
+      "loading": "⏳ Chargement...",
+      "noSite": "Aucun site",
+      "siteCount_one": "✓ {{count}} site",
+      "siteCount_other": "✓ {{count}} site(s)",
+      "allBrands": "Toutes marques",
+      "labels": {
+        "client": "Client",
+        "zone": "Zone",
+        "typology": "Typologie",
+        "config": "Config",
+        "type": "Type",
+        "equipment": "🔧 Équipement",
+        "brand": "Marque",
+        "condition": "État"
+      }
+    }
+  }
+}

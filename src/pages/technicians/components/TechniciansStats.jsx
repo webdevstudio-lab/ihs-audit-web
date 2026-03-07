@@ -1,14 +1,16 @@
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { usersApi } from "../../../api/users.api.js";
 import { useSocket } from "../../../hooks/useSocket.js";
 
 export default function TechniciansStats() {
+  const { t } = useTranslation();
   const { isConnected } = useSocket();
 
   const { data } = useQuery({
     queryKey: ["technicians-list"],
     queryFn: () => usersApi.list({ role: "technician" }).then((r) => r.data),
-    refetchInterval: isConnected ? false : 30000, // polling si pas de socket
+    refetchInterval: isConnected ? false : 30000,
   });
 
   const list = data?.data || [];
@@ -19,25 +21,25 @@ export default function TechniciansStats() {
 
   const STATS = [
     {
-      label: "Total",
+      key: "total",
       value: total,
       color: "#06B6D4",
       border: "rgba(6,182,212,0.2)",
     },
     {
-      label: "Actifs",
+      key: "active",
       value: active,
       color: "#4ADE80",
       border: "rgba(74,222,128,0.2)",
     },
     {
-      label: "Inactifs",
+      key: "inactive",
       value: inactive,
       color: "#F59E0B",
       border: "rgba(245,158,11,0.2)",
     },
     {
-      label: "En audit",
+      key: "working",
       value: working,
       color: "#E63329",
       border: "rgba(230,51,41,0.2)",
@@ -53,9 +55,9 @@ export default function TechniciansStats() {
         marginBottom: "20px",
       }}
     >
-      {STATS.map(({ label, value, color, border }) => (
+      {STATS.map(({ key, value, color, border }) => (
         <div
-          key={label}
+          key={key}
           style={{
             background: "var(--bg-card)",
             border: `1px solid ${border}`,
@@ -63,7 +65,6 @@ export default function TechniciansStats() {
             padding: "16px 20px",
             position: "relative",
             overflow: "hidden",
-            transition: "border-color 0.2s",
           }}
         >
           <div
@@ -96,7 +97,7 @@ export default function TechniciansStats() {
               letterSpacing: "1px",
             }}
           >
-            {label}
+            {t(`technicians.stats.${key}`)}
           </div>
         </div>
       ))}

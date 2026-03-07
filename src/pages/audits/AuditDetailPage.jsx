@@ -37,7 +37,6 @@ export default function AuditDetailPage() {
     qc.invalidateQueries(["dashboard"]);
   }
 
-  // ── Valider ──
   const validateMutation = useMutation({
     mutationFn: () => auditsApi.validate(id),
     onSuccess: () => {
@@ -48,7 +47,6 @@ export default function AuditDetailPage() {
       notify.error(err.response?.data?.message || "Erreur validation"),
   });
 
-  // ── Refuser — envoie "corrections" comme attendu par le backend ──
   const rejectMutation = useMutation({
     mutationFn: (corrections) => auditsApi.reject(id, corrections),
     onSuccess: () => {
@@ -59,7 +57,6 @@ export default function AuditDetailPage() {
       notify.error(err.response?.data?.message || "Erreur refus"),
   });
 
-  // ── Supprimer — utilise "remove" (pas "delete") ──
   const deleteMutation = useMutation({
     mutationFn: () => auditsApi.remove(id),
     onSuccess: () => {
@@ -72,7 +69,6 @@ export default function AuditDetailPage() {
       notify.error(err.response?.data?.message || "Erreur suppression"),
   });
 
-  // ── Réouvrir ──
   const reopenMutation = useMutation({
     mutationFn: (reason) => auditsApi.reopen(id, reason),
     onSuccess: () => {
@@ -83,6 +79,16 @@ export default function AuditDetailPage() {
       notify.error(err.response?.data?.message || "Erreur réouverture"),
   });
 
+  const exportMutation = useMutation({
+    mutationFn: () =>
+      import("./export/exportAuditWord.js").then((m) =>
+        m.exportAuditWord(audit),
+      ),
+    onSuccess: () => notify.success("Rapport Word téléchargé ✓"),
+    onError: (err) => notify.error(err.message || "Erreur export Word"),
+  });
+
+  // ── États de chargement ────────────────────────────────────────────────────
   if (isLoading) return <LoadingPage />;
   if (isError || !audit)
     return <ErrorPage onBack={() => navigate("/audits")} />;
@@ -123,6 +129,8 @@ export default function AuditDetailPage() {
         onReopen={(reason) => reopenMutation.mutate(reason)}
         isReopening={reopenMutation.isPending}
         onBack={() => navigate("/audits")}
+        onExport={() => exportMutation.mutate()}
+        isExporting={exportMutation.isPending}
       />
 
       <AuditTabsNav tabs={TABS} active={tab} onChange={setTab} />
@@ -147,6 +155,7 @@ export default function AuditDetailPage() {
   );
 }
 
+// ── Loading ────────────────────────────────────────────────────────────────────
 function LoadingPage() {
   return (
     <div
@@ -178,6 +187,7 @@ function LoadingPage() {
   );
 }
 
+// ── Error ──────────────────────────────────────────────────────────────────────
 function ErrorPage({ onBack }) {
   return (
     <div

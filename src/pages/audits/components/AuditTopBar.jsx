@@ -20,10 +20,12 @@ export default function AuditTopBar({
   isDeleting,
   onReopen,
   isReopening,
+  onExport, // ← nouveau prop
+  isExporting, // ← nouveau prop
 }) {
-  const [modal, setModal] = useState(null); // "reject" | "delete" | "reopen"
+  const [modal, setModal] = useState(null);
   const st = STATUS_CFG[audit.status] || STATUS_CFG.draft;
-  const isAdmin = true; // déjà filtré par le parent
+  const isPending = isRejecting || isDeleting || isReopening;
 
   function handleModalConfirm(value) {
     if (modal === "reject") {
@@ -39,8 +41,6 @@ export default function AuditTopBar({
       setModal(null);
     }
   }
-
-  const isPending = isRejecting || isDeleting || isReopening;
 
   return (
     <>
@@ -136,7 +136,62 @@ export default function AuditTopBar({
 
         {/* Actions */}
         <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-          {/* Valider — uniquement si soumis */}
+          {/* ── Export Word — uniquement si validé ── */}
+          {audit.status === "validated" && (
+            <button
+              onClick={() => onExport?.(audit)}
+              disabled={isExporting}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "7px 14px",
+                borderRadius: "8px",
+                border: "1px solid rgba(74,222,128,0.3)",
+                background: "rgba(74,222,128,0.08)",
+                color: "#4ADE80",
+                cursor: isExporting ? "not-allowed" : "pointer",
+                fontSize: "11px",
+                fontWeight: 600,
+                fontFamily: "'Space Grotesk',sans-serif",
+                opacity: isExporting ? 0.65 : 1,
+                transition: "all 0.15s",
+              }}
+              onMouseEnter={(e) => {
+                if (!isExporting) {
+                  e.currentTarget.style.background = "rgba(74,222,128,0.15)";
+                  e.currentTarget.style.borderColor = "rgba(74,222,128,0.5)";
+                }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(74,222,128,0.08)";
+                e.currentTarget.style.borderColor = "rgba(74,222,128,0.3)";
+              }}
+            >
+              {isExporting ? (
+                <Spinner color="#4ADE80" />
+              ) : (
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+              )}
+              {isExporting ? "Export…" : "Rapport Word"}
+            </button>
+          )}
+
+          {/* Valider */}
           {audit.status === "submitted" && (
             <button
               onClick={onValidate}
@@ -162,7 +217,7 @@ export default function AuditTopBar({
             </button>
           )}
 
-          {/* Refuser — uniquement si soumis */}
+          {/* Refuser */}
           {audit.status === "submitted" && (
             <button
               onClick={() => setModal("reject")}
@@ -186,7 +241,7 @@ export default function AuditTopBar({
             </button>
           )}
 
-          {/* Réouvrir — uniquement si validé */}
+          {/* Réouvrir */}
           {audit.status === "validated" && (
             <button
               onClick={() => setModal("reopen")}
@@ -210,7 +265,7 @@ export default function AuditTopBar({
             </button>
           )}
 
-          {/* Supprimer — toujours disponible pour admin */}
+          {/* Supprimer */}
           <button
             onClick={() => setModal("delete")}
             disabled={isPending}
@@ -234,7 +289,6 @@ export default function AuditTopBar({
         </div>
       </div>
 
-      {/* Modal */}
       {modal && (
         <AuditActionModal
           type={modal}

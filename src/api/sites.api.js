@@ -8,5 +8,6 @@ export const sitesApi = {
   create: (data) => api.post("/sites", data),
   update: (id, data) => api.patch(`/sites/${id}`, data),
   reopen: (id, reason) => api.post(`/sites/${id}/reopen`, { reason }),
-  delete: (id) => api.delete(`/sites/${id}`), // ← AJOUT
+  delete: (id) => api.delete(`/sites/${id}`),
+  filterByEquipment: (params) => api.get("/sites/equipment-filter", { params }),
 };

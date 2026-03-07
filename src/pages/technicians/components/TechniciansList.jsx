@@ -1,16 +1,7 @@
+import { useTranslation } from "react-i18next";
 import TechnicianRow from "./TechnicianRow.jsx";
 import TechnicianEmpty from "./TechnicianEmpty.jsx";
 import { Loader2 } from "lucide-react";
-
-const HEADERS = [
-  { label: "Technicien", width: "24%" },
-  { label: "Code", width: "10%" },
-  { label: "Téléphone", width: "13%" },
-  { label: "Zone", width: "14%" },
-  { label: "Audits", width: "8%", center: true },
-  { label: "Statut", width: "11%" },
-  { label: "Actions", width: "14%" },
-];
 
 export default function TechniciansList({
   techs,
@@ -20,6 +11,18 @@ export default function TechniciansList({
   onEdit,
   onCode,
 }) {
+  const { t } = useTranslation();
+
+  const HEADERS = [
+    { key: "technician", width: "24%" },
+    { key: "code", width: "10%" },
+    { key: "phone", width: "13%" },
+    { key: "zone", width: "14%" },
+    { key: "audits", width: "8%", center: true },
+    { key: "status", width: "11%" },
+    { key: "actions", width: "14%" },
+  ];
+
   if (loading)
     return (
       <div
@@ -36,7 +39,7 @@ export default function TechniciansList({
         }}
       >
         <Loader2 size={18} style={{ animation: "spin 1s linear infinite" }} />
-        <span style={{ fontSize: "13px" }}>Chargement des techniciens...</span>
+        <span style={{ fontSize: "13px" }}>{t("technicians.loading")}</span>
         <style>{`@keyframes spin { to { transform:rotate(360deg); } }`}</style>
       </div>
     );
@@ -60,9 +63,9 @@ export default function TechniciansList({
               borderBottom: "1px solid var(--border)",
             }}
           >
-            {HEADERS.map(({ label, width, center }) => (
+            {HEADERS.map(({ key, width, center }) => (
               <th
-                key={label}
+                key={key}
                 style={{
                   padding: "10px 16px",
                   textAlign: center ? "center" : "left",
@@ -74,7 +77,7 @@ export default function TechniciansList({
                   width,
                 }}
               >
-                {label}
+                {t(`technicians.table.${key}`)}
               </th>
             ))}
           </tr>
@@ -92,8 +95,6 @@ export default function TechniciansList({
           ))}
         </tbody>
       </table>
-
-      {/* Footer total */}
       <div
         style={{
           padding: "10px 16px",
@@ -103,7 +104,7 @@ export default function TechniciansList({
           background: "var(--bg-elevated)",
         }}
       >
-        {techs.length} technicien{techs.length > 1 ? "s" : ""}
+        {t("technicians.count", { count: techs.length })}
       </div>
     </div>
   );

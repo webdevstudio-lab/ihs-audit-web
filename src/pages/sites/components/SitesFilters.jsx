@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import {
   SITE_PRIORITY_OPTIONS,
@@ -6,22 +7,16 @@ import {
   ZONES_OPTIONS,
 } from "../../../constants/sites.constants.js";
 
-const STATUTS = [
-  { label: "Tous", value: "all" },
-  { label: "En attente", value: "pending" },
-  { label: "En cours", value: "in_progress" },
-  { label: "Complétés", value: "completed" },
-  { label: "Critiques", value: "critical" },
-];
-
+const STATUS_KEYS = ["all", "pending", "in_progress", "completed", "critical"];
 const CLIENTS = [
-  { label: "Tous clients", value: "" },
-  { label: "MTN", value: "MTN" },
-  { label: "Orange", value: "Orange" },
-  { label: "Moov", value: "Moov" },
+  { value: "" },
+  { value: "MTN" },
+  { value: "Orange" },
+  { value: "Moov" },
 ];
 
 export default function SitesFilters({ onSearch, onFilter, filters }) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
 
   function handleSearch(v) {
@@ -51,7 +46,7 @@ export default function SitesFilters({ onSearch, onFilter, filters }) {
         marginBottom: "16px",
       }}
     >
-      {/* Ligne 1 — recherche + statuts */}
+      {/* Ligne 1 */}
       <div
         style={{
           display: "flex",
@@ -81,7 +76,7 @@ export default function SitesFilters({ onSearch, onFilter, filters }) {
           />
           <input
             type="text"
-            placeholder="Nom, code, ville..."
+            placeholder={t("sites.search")}
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
             style={{
@@ -100,10 +95,8 @@ export default function SitesFilters({ onSearch, onFilter, filters }) {
             onBlur={(e) => (e.target.style.borderColor = "var(--border)")}
           />
         </div>
-
-        {/* Statuts */}
         <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
-          {STATUTS.map(({ label, value }) => {
+          {STATUS_KEYS.map((value) => {
             const isActive = filters.status === value;
             return (
               <button
@@ -125,22 +118,21 @@ export default function SitesFilters({ onSearch, onFilter, filters }) {
                   color: isActive ? "#E63329" : "var(--text-secondary)",
                 }}
               >
-                {label}
+                {t(`sites.filters.statuses.${value}`)}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Ligne 2 — filtres avancés */}
+      {/* Ligne 2 */}
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-        {/* Zone */}
         <select
           value={filters.zone}
           onChange={(e) => onFilter("zone", e.target.value)}
           style={selectStyle}
         >
-          <option value="">Toutes zones</option>
+          <option value="">{t("sites.filters.allZones")}</option>
           {ZONES_OPTIONS.map((z) => (
             <option key={z.value} value={z.value}>
               {z.label}
@@ -148,26 +140,25 @@ export default function SitesFilters({ onSearch, onFilter, filters }) {
           ))}
         </select>
 
-        {/* Client */}
         <select
           value={filters.client}
           onChange={(e) => onFilter("client", e.target.value)}
           style={selectStyle}
         >
-          {CLIENTS.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
+          <option value="">{t("sites.filters.allClients")}</option>
+          {["MTN", "Orange", "Moov"].map((c) => (
+            <option key={c} value={c}>
+              {c}
             </option>
           ))}
         </select>
 
-        {/* Priorité */}
         <select
           value={filters.priority}
           onChange={(e) => onFilter("priority", e.target.value)}
           style={selectStyle}
         >
-          <option value="">Toutes priorités</option>
+          <option value="">{t("sites.filters.allPriorities")}</option>
           {SITE_PRIORITY_OPTIONS.map((p) => (
             <option key={p.value} value={p.value}>
               {p.label}
@@ -175,13 +166,12 @@ export default function SitesFilters({ onSearch, onFilter, filters }) {
           ))}
         </select>
 
-        {/* Typologie */}
         <select
           value={filters.typology}
           onChange={(e) => onFilter("typology", e.target.value)}
           style={selectStyle}
         >
-          <option value="">Toutes typologies</option>
+          <option value="">{t("sites.filters.allTypologies")}</option>
           {SITE_TYPOLOGY_OPTIONS.map((t) => (
             <option key={t.value} value={t.value}>
               {t.label}

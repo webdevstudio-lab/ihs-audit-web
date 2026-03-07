@@ -1,5 +1,6 @@
 import { useUiStore } from "../../../store/ui.store.js";
 
+// Pas de texte à traduire — les chevrons ‹ › sont des symboles universels
 export default function SidebarToggle() {
   const { sidebarOpen, toggleSidebar } = useUiStore();
 

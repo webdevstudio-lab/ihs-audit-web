@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useUiStore } from "../../../store/ui.store.js";
 import {
   LayoutDashboard,
@@ -8,16 +9,22 @@ import {
   BarChart3,
 } from "lucide-react";
 
-const NAV_ITEMS = [
-  { to: "/", icon: LayoutDashboard, label: "Dashboard", end: true },
-  { to: "/sites", icon: MapPin, label: "Sites télécom", end: false },
-  { to: "/audits", icon: ClipboardList, label: "Audits actifs", end: false },
-  { to: "/technicians", icon: Users, label: "Techniciens", end: false },
-  { to: "/stats", icon: BarChart3, label: "Statistiques", end: false },
-];
-
 export default function SidebarNav() {
+  const { t } = useTranslation();
   const { sidebarOpen } = useUiStore();
+
+  const NAV_ITEMS = [
+    { to: "/", icon: LayoutDashboard, label: t("nav.dashboard"), end: true },
+    { to: "/sites", icon: MapPin, label: t("nav.sites"), end: false },
+    { to: "/audits", icon: ClipboardList, label: t("nav.audits"), end: false },
+    {
+      to: "/technicians",
+      icon: Users,
+      label: t("nav.technicians"),
+      end: false,
+    },
+    { to: "/stats", icon: BarChart3, label: t("nav.stats"), end: false },
+  ];
 
   return (
     <nav
@@ -38,7 +45,7 @@ export default function SidebarNav() {
             paddingLeft: "4px",
           }}
         >
-          Navigation
+          {t("nav.label")}
         </div>
       )}
 

@@ -1,8 +1,10 @@
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { sitesApi } from "../../../api/sites.api.js";
 import { useSocket } from "../../../hooks/useSocket.js";
 
 export default function SitesStats() {
+  const { t } = useTranslation();
   const { isConnected } = useSocket();
 
   const { data } = useQuery({
@@ -20,31 +22,31 @@ export default function SitesStats() {
 
   const STATS = [
     {
-      label: "Total sites",
+      key: "total",
       value: total,
       color: "#06B6D4",
       border: "rgba(6,182,212,0.2)",
     },
     {
-      label: "En attente",
+      key: "pending",
       value: pending,
       color: "#8B9EB7",
       border: "rgba(139,158,183,0.2)",
     },
     {
-      label: "En cours",
+      key: "inProgress",
       value: inProgress,
       color: "#F59E0B",
       border: "rgba(245,158,11,0.2)",
     },
     {
-      label: "Complétés",
+      key: "completed",
       value: completed,
       color: "#4ADE80",
       border: "rgba(74,222,128,0.2)",
     },
     {
-      label: "Critiques",
+      key: "critical",
       value: critical,
       color: "#E63329",
       border: "rgba(230,51,41,0.2)",
@@ -60,9 +62,9 @@ export default function SitesStats() {
         marginBottom: "20px",
       }}
     >
-      {STATS.map(({ label, value, color, border }) => (
+      {STATS.map(({ key, value, color, border }) => (
         <div
-          key={label}
+          key={key}
           style={{
             background: "var(--bg-card)",
             border: `1px solid ${border}`,
@@ -102,7 +104,7 @@ export default function SitesStats() {
               letterSpacing: "1px",
             }}
           >
-            {label}
+            {t(`sites.stats.${key}`)}
           </div>
         </div>
       ))}

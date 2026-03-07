@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   Activity,
   MapPin,
@@ -7,59 +8,61 @@ import {
   Clock,
 } from "lucide-react";
 
-const KPIS = (d) => [
-  {
-    label: "Sites total",
-    value: d.totalSites ?? 0,
-    icon: <MapPin size={16} />,
-    color: "#06B6D4",
-    border: "rgba(6,182,212,0.2)",
-    bg: "rgba(6,182,212,0.08)",
-  },
-  {
-    label: "Audits validés",
-    value: d.completedAudits ?? 0,
-    icon: <CheckCircle size={16} />,
-    color: "#4ADE80",
-    border: "rgba(74,222,128,0.2)",
-    bg: "rgba(74,222,128,0.08)",
-  },
-  {
-    label: "En cours",
-    value: d.inProgressAudits ?? 0,
-    icon: <Activity size={16} />,
-    color: "#F59E0B",
-    border: "rgba(245,158,11,0.2)",
-    bg: "rgba(245,158,11,0.08)",
-  },
-  {
-    label: "En attente validation",
-    value: d.submittedAudits ?? 0,
-    icon: <Clock size={16} />,
-    color: "#A78BFA",
-    border: "rgba(167,139,250,0.2)",
-    bg: "rgba(167,139,250,0.08)",
-  },
-  {
-    label: "Sites critiques",
-    value: d.criticalSites ?? 0,
-    icon: <AlertTriangle size={16} />,
-    color: "#E63329",
-    border: "rgba(230,51,41,0.2)",
-    bg: "rgba(230,51,41,0.08)",
-  },
-  {
-    label: "Techniciens actifs",
-    value: d.activeTechniciansCount ?? 0,
-    icon: <Users size={16} />,
-    color: "#34D399",
-    border: "rgba(52,211,153,0.2)",
-    bg: "rgba(52,211,153,0.08)",
-  },
-];
+export default function DashboardKPIRow({ global: d }) {
+  const { t } = useTranslation();
 
-export default function DashboardKPIs({ data }) {
-  if (!data) return null;
+  if (!d) return null;
+
+  const KPIS = [
+    {
+      key: "totalSites",
+      value: d.totalSites ?? 0,
+      icon: <MapPin size={16} />,
+      color: "#06B6D4",
+      border: "rgba(6,182,212,0.2)",
+      bg: "rgba(6,182,212,0.08)",
+    },
+    {
+      key: "completedAudits",
+      value: d.completedAudits ?? 0,
+      icon: <CheckCircle size={16} />,
+      color: "#4ADE80",
+      border: "rgba(74,222,128,0.2)",
+      bg: "rgba(74,222,128,0.08)",
+    },
+    {
+      key: "inProgress",
+      value: d.inProgressAudits ?? 0,
+      icon: <Activity size={16} />,
+      color: "#F59E0B",
+      border: "rgba(245,158,11,0.2)",
+      bg: "rgba(245,158,11,0.08)",
+    },
+    {
+      key: "submitted",
+      value: d.submittedAudits ?? 0,
+      icon: <Clock size={16} />,
+      color: "#A78BFA",
+      border: "rgba(167,139,250,0.2)",
+      bg: "rgba(167,139,250,0.08)",
+    },
+    {
+      key: "critical",
+      value: d.criticalSites ?? 0,
+      icon: <AlertTriangle size={16} />,
+      color: "#E63329",
+      border: "rgba(230,51,41,0.2)",
+      bg: "rgba(230,51,41,0.08)",
+    },
+    {
+      key: "activeTechs",
+      value: d.activeTechniciansCount ?? 0,
+      icon: <Users size={16} />,
+      color: "#34D399",
+      border: "rgba(52,211,153,0.2)",
+      bg: "rgba(52,211,153,0.08)",
+    },
+  ];
 
   return (
     <div
@@ -69,9 +72,9 @@ export default function DashboardKPIs({ data }) {
         gap: "10px",
       }}
     >
-      {KPIS(data).map(({ label, value, icon, color, border, bg }) => (
+      {KPIS.map(({ key, value, icon, color, border, bg }) => (
         <div
-          key={label}
+          key={key}
           style={{
             background: "var(--bg-card)",
             border: `1px solid ${border}`,
@@ -135,7 +138,7 @@ export default function DashboardKPIs({ data }) {
               lineHeight: 1.3,
             }}
           >
-            {label}
+            {t(`dashboard.kpi.${key}`)}
           </div>
         </div>
       ))}

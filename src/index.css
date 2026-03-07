@@ -257,3 +257,15 @@ html.light .nav-item-label {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(230, 51, 41, 0.8);
 }
+
+/* Support RTL */
+[dir="rtl"] {
+  font-family: "Noto Sans Arabic", "Space Grotesk", sans-serif;
+}
+
+[dir="rtl"] .sidebar {
+  right: 0;
+  left: auto;
+  border-right: none;
+  border-left: 1px solid var(--border);
+}

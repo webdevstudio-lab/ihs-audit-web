@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Eye, Edit2, Trash2 } from "lucide-react";
 import {
   STATUS_STYLE,
@@ -7,6 +8,7 @@ import {
 } from "../../../constants/sites.constants.js";
 
 export default function SiteRow({ site, onView, onEdit, onDelete }) {
+  const { t } = useTranslation();
   const status = STATUS_STYLE[site.status] || STATUS_STYLE.pending;
   const priority = PRIORITY_STYLE[site.priority];
 
@@ -23,7 +25,6 @@ export default function SiteRow({ site, onView, onEdit, onDelete }) {
       }
       onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
     >
-      {/* Site */}
       <td style={{ padding: "11px 16px" }}>
         <div>
           <div
@@ -58,7 +59,6 @@ export default function SiteRow({ site, onView, onEdit, onDelete }) {
         </div>
       </td>
 
-      {/* Zone */}
       <td style={{ padding: "11px 16px" }}>
         <span
           style={{
@@ -70,11 +70,10 @@ export default function SiteRow({ site, onView, onEdit, onDelete }) {
             borderRadius: "3px",
           }}
         >
-          {ZONES_LABEL[site.zone] || site.zone || "—"}
+          {t(`sites.zones.${site.zone}`, { defaultValue: site.zone || "—" })}
         </span>
       </td>
 
-      {/* Clients */}
       <td style={{ padding: "11px 16px" }}>
         <div style={{ display: "flex", gap: "3px", flexWrap: "wrap" }}>
           {site.clients?.map((c) => {
@@ -100,14 +99,12 @@ export default function SiteRow({ site, onView, onEdit, onDelete }) {
         </div>
       </td>
 
-      {/* Typologie */}
       <td style={{ padding: "11px 16px" }}>
         <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>
           {site.typology?.replace(/_/g, " ").toUpperCase() || "—"}
         </span>
       </td>
 
-      {/* Config + Type */}
       <td style={{ padding: "11px 16px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
           {site.configuration && (
@@ -147,7 +144,6 @@ export default function SiteRow({ site, onView, onEdit, onDelete }) {
         </div>
       </td>
 
-      {/* Priorité */}
       <td style={{ padding: "11px 16px" }}>
         {priority ? (
           <span
@@ -171,7 +167,6 @@ export default function SiteRow({ site, onView, onEdit, onDelete }) {
         )}
       </td>
 
-      {/* Statut */}
       <td style={{ padding: "11px 16px" }}>
         <span
           style={{
@@ -189,16 +184,23 @@ export default function SiteRow({ site, onView, onEdit, onDelete }) {
         </span>
       </td>
 
-      {/* Actions */}
       <td style={{ padding: "11px 16px" }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: "flex", gap: "4px" }}>
-          <Btn title="Voir détail" onClick={() => onView(site)}>
+          <Btn title={t("sites.actions.view")} onClick={() => onView(site)}>
             <Eye size={12} />
           </Btn>
-          <Btn title="Modifier" onClick={() => onEdit(site)} color="#06B6D4">
+          <Btn
+            title={t("sites.actions.edit")}
+            onClick={() => onEdit(site)}
+            color="#06B6D4"
+          >
             <Edit2 size={12} />
           </Btn>
-          <Btn title="Supprimer" onClick={() => onDelete(site)} color="#E63329">
+          <Btn
+            title={t("sites.actions.delete")}
+            onClick={() => onDelete(site)}
+            color="#E63329"
+          >
             <Trash2 size={12} />
           </Btn>
         </div>

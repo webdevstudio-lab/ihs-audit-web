@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   BarChart,
   Bar,
@@ -17,19 +18,14 @@ const COLORS = {
   unknown: "#6B7280",
 };
 
-const LABELS = {
-  excellent: "Excellent",
-  normal: "Normal",
-  elevated: "Élevé",
-  high: "Haut",
-  critical: "Critique",
-  unknown: "Inconnu",
-};
-
 export default function DashboardCriticality({ data }) {
+  const { t } = useTranslation();
+
   const formatted = (data || []).map((d) => ({
     ...d,
-    label: LABELS[d.level] || d.level,
+    label: t(`dashboard.criticality.labels.${d.level}`, {
+      defaultValue: d.level,
+    }),
     color: COLORS[d.level] || "#6B7280",
   }));
 
@@ -54,9 +50,8 @@ export default function DashboardCriticality({ data }) {
           letterSpacing: "0.5px",
         }}
       >
-        Matrice criticité
+        {t("dashboard.criticality.title")}
       </p>
-
       <ResponsiveContainer width="100%" height={160}>
         <BarChart
           data={formatted}
@@ -81,7 +76,7 @@ export default function DashboardCriticality({ data }) {
               fontSize: "11px",
               color: "var(--text-primary)",
             }}
-            formatter={(v) => [v, "Audits"]}
+            formatter={(v) => [v, t("dashboard.criticality.tooltip")]}
           />
           <Bar dataKey="count" radius={[3, 3, 0, 0]} maxBarSize={32}>
             {formatted.map((entry, i) => (

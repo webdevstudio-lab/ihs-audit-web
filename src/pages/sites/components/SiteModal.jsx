@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { sitesApi } from "../../../api/sites.api.js";
 import { notify } from "../../../utils/toast.jsx";
 import { X, Save } from "lucide-react";
@@ -11,14 +12,6 @@ import {
   SITE_PRIORITY_OPTIONS,
 } from "../../../constants/sites.constants.js";
 
-const ACCESS_LEVELS = [
-  { value: "easy", label: "Facile — Route bitumée" },
-  { value: "moderate", label: "Modéré — Piste carrossable" },
-  { value: "difficult", label: "Difficile — Piste dégradée" },
-  { value: "very_hard", label: "Très difficile — 4x4 requis" },
-  { value: "blocked", label: "Bloqué / Fermé" },
-];
-
 const CLIENTS_LIST = ["MTN", "Orange", "Moov"];
 const CLIENT_COLORS_MAP = {
   MTN: "#FFCC00",
@@ -27,6 +20,7 @@ const CLIENT_COLORS_MAP = {
 };
 
 export default function SiteModal({ site, onClose }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const isEdit = !!site;
 
@@ -52,7 +46,6 @@ export default function SiteModal({ site, onClose }) {
   function update(field, value) {
     setForm((f) => ({ ...f, [field]: value }));
   }
-
   function toggleClient(c) {
     setForm((f) => ({
       ...f,
@@ -67,33 +60,34 @@ export default function SiteModal({ site, onClose }) {
       isEdit ? sitesApi.update(site._id, data) : sitesApi.create(data),
     onSuccess: () => {
       qc.invalidateQueries(["sites-list"]);
-      notify.success(isEdit ? "Site mis à jour" : "Site créé avec succès");
+      notify.success(
+        isEdit
+          ? t("sites.modal.successUpdate")
+          : t("sites.modal.successCreate"),
+      );
       onClose();
     },
     onError: (err) => {
-      notify.error(
-        err.response?.data?.message || "Erreur lors de la sauvegarde",
-      );
-      console.error("Site error:", err.response?.data);
+      notify.error(err.response?.data?.message || t("sites.modal.errorSave"));
     },
   });
 
   function handleSubmit(e) {
     e.preventDefault();
     if (!form.code) {
-      notify.error("Le code est obligatoire");
+      notify.error(t("sites.modal.errorCode"));
       return;
     }
     if (!form.name) {
-      notify.error("Le nom est obligatoire");
+      notify.error(t("sites.modal.errorName"));
       return;
     }
     if (!form.city) {
-      notify.error("La ville est obligatoire");
+      notify.error(t("sites.modal.errorCity"));
       return;
     }
     if (!form.clients.length) {
-      notify.error("Au moins un client requis");
+      notify.error(t("sites.modal.errorClient"));
       return;
     }
 
@@ -114,13 +108,9 @@ export default function SiteModal({ site, onClose }) {
       notes: form.notes || undefined,
       ...(form.lat &&
         form.lng && {
-          coordinates: {
-            lat: parseFloat(form.lat),
-            lng: parseFloat(form.lng),
-          },
+          coordinates: { lat: parseFloat(form.lat), lng: parseFloat(form.lng) },
         }),
     };
-
     mutation.mutate(payload);
   }
 
@@ -184,7 +174,9 @@ export default function SiteModal({ site, onClose }) {
                 margin: 0,
               }}
             >
-              {isEdit ? "Modifier le site" : "Nouveau site"}
+              {isEdit
+                ? t("sites.modal.editTitle")
+                : t("sites.modal.createTitle")}
             </h2>
             <p
               style={{
@@ -193,7 +185,7 @@ export default function SiteModal({ site, onClose }) {
                 margin: "3px 0 0",
               }}
             >
-              {isEdit ? site.name : "Remplissez les informations du site"}
+              {isEdit ? site.name : t("sites.modal.createSubtitle")}
             </p>
           </div>
           <button
@@ -219,7 +211,6 @@ export default function SiteModal({ site, onClose }) {
           <div
             style={{ display: "flex", flexDirection: "column", gap: "14px" }}
           >
-            {/* Code + Nom */}
             <div
               style={{
                 display: "grid",
@@ -227,14 +218,14 @@ export default function SiteModal({ site, onClose }) {
                 gap: "12px",
               }}
             >
-              <Field label="Code *">
+              <Field label={t("sites.modal.fields.code")}>
                 <Input
                   placeholder="ABJ-001"
                   value={form.code}
                   onChange={(v) => update("code", v)}
                 />
               </Field>
-              <Field label="Nom du site *">
+              <Field label={t("sites.modal.fields.name")}>
                 <Input
                   placeholder="Site Marcory Centre"
                   value={form.name}
@@ -243,7 +234,6 @@ export default function SiteModal({ site, onClose }) {
               </Field>
             </div>
 
-            {/* Ville + Région */}
             <div
               style={{
                 display: "grid",
@@ -251,14 +241,14 @@ export default function SiteModal({ site, onClose }) {
                 gap: "12px",
               }}
             >
-              <Field label="Ville *">
+              <Field label={t("sites.modal.fields.city")}>
                 <Input
                   placeholder="Abidjan"
                   value={form.city}
                   onChange={(v) => update("city", v)}
                 />
               </Field>
-              <Field label="Région">
+              <Field label={t("sites.modal.fields.region")}>
                 <Input
                   placeholder="Lagunes"
                   value={form.region}
@@ -267,10 +257,9 @@ export default function SiteModal({ site, onClose }) {
               </Field>
             </div>
 
-            {/* Zone */}
-            <Field label="Zone">
+            <Field label={t("sites.modal.fields.zone")}>
               <Select value={form.zone} onChange={(v) => update("zone", v)}>
-                <option value="">Sélectionner une zone</option>
+                <option value="">{t("sites.modal.fields.zoneSelect")}</option>
                 {ZONES_OPTIONS.map((z) => (
                   <option key={z.value} value={z.value}>
                     {z.label}
@@ -279,8 +268,7 @@ export default function SiteModal({ site, onClose }) {
               </Select>
             </Field>
 
-            {/* Adresse */}
-            <Field label="Adresse">
+            <Field label={t("sites.modal.fields.address")}>
               <Input
                 placeholder="Rue / Quartier"
                 value={form.address}
@@ -288,7 +276,6 @@ export default function SiteModal({ site, onClose }) {
               />
             </Field>
 
-            {/* GPS */}
             <div
               style={{
                 display: "grid",
@@ -296,7 +283,7 @@ export default function SiteModal({ site, onClose }) {
                 gap: "12px",
               }}
             >
-              <Field label="Latitude">
+              <Field label={t("sites.modal.fields.lat")}>
                 <Input
                   type="number"
                   placeholder="5.3599517"
@@ -304,7 +291,7 @@ export default function SiteModal({ site, onClose }) {
                   onChange={(v) => update("lat", v)}
                 />
               </Field>
-              <Field label="Longitude">
+              <Field label={t("sites.modal.fields.lng")}>
                 <Input
                   type="number"
                   placeholder="-4.0082563"
@@ -314,8 +301,7 @@ export default function SiteModal({ site, onClose }) {
               </Field>
             </div>
 
-            {/* Clients */}
-            <Field label="Clients *">
+            <Field label={t("sites.modal.fields.clients")}>
               <div style={{ display: "flex", gap: "8px" }}>
                 {CLIENTS_LIST.map((c) => {
                   const selected = form.clients.includes(c);
@@ -348,7 +334,6 @@ export default function SiteModal({ site, onClose }) {
               </div>
             </Field>
 
-            {/* Séparateur */}
             <div
               style={{
                 borderTop: "1px solid var(--border)",
@@ -365,26 +350,24 @@ export default function SiteModal({ site, onClose }) {
                   margin: "0 0 14px",
                 }}
               >
-                Classification
+                {t("sites.modal.classification")}
               </p>
             </div>
 
-            {/* Typologie */}
-            <Field label="Typologie énergétique">
+            <Field label={t("sites.modal.fields.typology")}>
               <Select
                 value={form.typology}
                 onChange={(v) => update("typology", v)}
               >
-                <option value="">Sélectionner</option>
-                {SITE_TYPOLOGY_OPTIONS.map((t) => (
-                  <option key={t.value} value={t.value}>
-                    {t.label}
+                <option value="">{t("sites.modal.fields.select")}</option>
+                {SITE_TYPOLOGY_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
                   </option>
                 ))}
               </Select>
             </Field>
 
-            {/* Configuration + Type */}
             <div
               style={{
                 display: "grid",
@@ -392,12 +375,12 @@ export default function SiteModal({ site, onClose }) {
                 gap: "12px",
               }}
             >
-              <Field label="Configuration">
+              <Field label={t("sites.modal.fields.configuration")}>
                 <Select
                   value={form.configuration}
                   onChange={(v) => update("configuration", v)}
                 >
-                  <option value="">Sélectionner</option>
+                  <option value="">{t("sites.modal.fields.select")}</option>
                   {SITE_CONFIGURATION_OPTIONS.map((c) => (
                     <option key={c.value} value={c.value}>
                       {c.label}
@@ -405,23 +388,22 @@ export default function SiteModal({ site, onClose }) {
                   ))}
                 </Select>
               </Field>
-              <Field label="Type de site">
+              <Field label={t("sites.modal.fields.siteType")}>
                 <Select
                   value={form.siteType}
                   onChange={(v) => update("siteType", v)}
                 >
-                  <option value="">Sélectionner</option>
-                  {SITE_TYPE_OPTIONS.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
+                  <option value="">{t("sites.modal.fields.select")}</option>
+                  {SITE_TYPE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
                     </option>
                   ))}
                 </Select>
               </Field>
             </div>
 
-            {/* Priorité */}
-            <Field label="Priorité">
+            <Field label={t("sites.modal.fields.priority")}>
               <div
                 style={{
                   display: "grid",
@@ -458,25 +440,29 @@ export default function SiteModal({ site, onClose }) {
               </div>
             </Field>
 
-            {/* Accès */}
-            <Field label="Niveau d'accès">
+            <Field label={t("sites.modal.fields.accessLevel")}>
               <Select
                 value={form.accessLevel}
                 onChange={(v) => update("accessLevel", v)}
               >
-                <option value="">Sélectionner</option>
-                {ACCESS_LEVELS.map((a) => (
-                  <option key={a.value} value={a.value}>
-                    {a.label}
+                <option value="">{t("sites.modal.fields.select")}</option>
+                {Object.entries({
+                  easy: true,
+                  moderate: true,
+                  difficult: true,
+                  very_hard: true,
+                  blocked: true,
+                }).map(([key]) => (
+                  <option key={key} value={key}>
+                    {t(`sites.access.${key}`)}
                   </option>
                 ))}
               </Select>
             </Field>
 
-            {/* Notes */}
-            <Field label="Notes">
+            <Field label={t("sites.modal.fields.notes")}>
               <textarea
-                placeholder="Informations complémentaires..."
+                placeholder={t("sites.modal.fields.notesPlaceholder")}
                 value={form.notes}
                 onChange={(e) => update("notes", e.target.value)}
                 rows={3}
@@ -490,7 +476,6 @@ export default function SiteModal({ site, onClose }) {
             </Field>
           </div>
 
-          {/* Footer */}
           <div
             style={{
               display: "flex",
@@ -516,7 +501,7 @@ export default function SiteModal({ site, onClose }) {
                 fontFamily: "'Space Grotesk',sans-serif",
               }}
             >
-              Annuler
+              {t("sites.modal.cancel")}
             </button>
             <button
               type="submit"
@@ -538,10 +523,10 @@ export default function SiteModal({ site, onClose }) {
             >
               <Save size={13} />
               {mutation.isPending
-                ? "Enregistrement..."
+                ? t("sites.modal.saving")
                 : isEdit
-                  ? "Mettre à jour"
-                  : "Créer le site"}
+                  ? t("sites.modal.update")
+                  : t("sites.modal.create")}
             </button>
           </div>
         </form>

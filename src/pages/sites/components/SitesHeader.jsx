@@ -1,6 +1,9 @@
+import { useTranslation } from "react-i18next";
 import { Plus, MapPin } from "lucide-react";
 
 export default function SitesHeader({ onCreateClick, view, onViewChange }) {
+  const { t } = useTranslation();
+
   return (
     <div
       style={{
@@ -35,7 +38,7 @@ export default function SitesHeader({ onCreateClick, view, onViewChange }) {
               margin: 0,
             }}
           >
-            Sites télécom
+            {t("sites.title")}
           </h1>
           <p
             style={{
@@ -46,13 +49,12 @@ export default function SitesHeader({ onCreateClick, view, onViewChange }) {
               margin: 0,
             }}
           >
-            Gestion du parc de sites
+            {t("sites.subtitle")}
           </p>
         </div>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        {/* Switch vue */}
         <div
           style={{
             display: "flex",
@@ -78,11 +80,10 @@ export default function SitesHeader({ onCreateClick, view, onViewChange }) {
                 fontFamily: "'Space Grotesk',sans-serif",
               }}
             >
-              {v === "table" ? "☰ Table" : "⊞ Grille"}
+              {t(`sites.view${v.charAt(0).toUpperCase() + v.slice(1)}`)}
             </button>
           ))}
         </div>
-
         <button
           onClick={onCreateClick}
           style={{
@@ -103,7 +104,7 @@ export default function SitesHeader({ onCreateClick, view, onViewChange }) {
           onMouseEnter={(e) => (e.currentTarget.style.background = "#CC2D23")}
           onMouseLeave={(e) => (e.currentTarget.style.background = "#E63329")}
         >
-          <Plus size={15} /> Nouveau site
+          <Plus size={15} /> {t("sites.newSite")}
         </button>
       </div>
     </div>

@@ -1,22 +1,22 @@
+import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { sitesApi } from "../../../api/sites.api.js";
 import { notify } from "../../../utils/toast.jsx";
-import { X, Trash2, AlertTriangle } from "lucide-react";
+import { Trash2, AlertTriangle } from "lucide-react";
 
 export default function SiteDeleteModal({ site, onClose }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: () => sitesApi.delete(site._id),
     onSuccess: () => {
       qc.invalidateQueries(["sites-list"]);
-      notify.success(`Site ${site.code} supprimé`);
+      notify.success(t("sites.delete.success", { code: site.code }));
       onClose();
     },
     onError: (err) => {
-      notify.error(
-        err.response?.data?.message || "Erreur lors de la suppression",
-      );
+      notify.error(err.response?.data?.message || t("sites.delete.error"));
     },
   });
 
@@ -59,7 +59,6 @@ export default function SiteDeleteModal({ site, onClose }) {
         />
 
         <div style={{ padding: "24px" }}>
-          {/* Icône */}
           <div
             style={{
               width: "48px",
@@ -85,7 +84,7 @@ export default function SiteDeleteModal({ site, onClose }) {
               margin: "0 0 8px",
             }}
           >
-            Supprimer le site
+            {t("sites.delete.title")}
           </h2>
           <p
             style={{
@@ -95,8 +94,9 @@ export default function SiteDeleteModal({ site, onClose }) {
               lineHeight: 1.5,
             }}
           >
-            Vous êtes sur le point de supprimer le site :
+            {t("sites.delete.subtitle")}
           </p>
+
           <div
             style={{
               padding: "10px 14px",
@@ -122,12 +122,12 @@ export default function SiteDeleteModal({ site, onClose }) {
                 marginTop: "2px",
               }}
             >
-              Code : {site.code} — {site.city}
+              {t("sites.delete.code")} : {site.code} — {site.city}
             </div>
           </div>
+
           <p style={{ fontSize: "12px", color: "#E63329", margin: "0 0 20px" }}>
-            ⚠️ Cette action est irréversible. Tous les audits associés seront
-            orphelins.
+            {t("sites.delete.warning")}
           </p>
 
           <div
@@ -147,7 +147,7 @@ export default function SiteDeleteModal({ site, onClose }) {
                 fontFamily: "'Space Grotesk',sans-serif",
               }}
             >
-              Annuler
+              {t("sites.delete.cancel")}
             </button>
             <button
               onClick={() => mutation.mutate()}
@@ -169,8 +169,8 @@ export default function SiteDeleteModal({ site, onClose }) {
             >
               <Trash2 size={13} />
               {mutation.isPending
-                ? "Suppression..."
-                : "Confirmer la suppression"}
+                ? t("sites.delete.deleting")
+                : t("sites.delete.confirm")}
             </button>
           </div>
         </div>

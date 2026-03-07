@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { X, MapPin, Phone, Navigation, Edit2 } from "lucide-react";
 import {
   STATUS_STYLE,
@@ -7,21 +8,14 @@ import {
   SITE_TYPOLOGY_OPTIONS,
 } from "../../../constants/sites.constants.js";
 
-const ACCESS_LABEL = {
-  easy: "Facile — Route bitumée",
-  moderate: "Modéré — Piste carrossable",
-  difficult: "Difficile — Piste dégradée",
-  very_hard: "Très difficile — 4x4 requis",
-  blocked: "Bloqué / Fermé",
-};
-
 export default function SiteDrawer({ site, onClose, onEdit }) {
+  const { t } = useTranslation();
   if (!site) return null;
 
   const status = STATUS_STYLE[site.status] || STATUS_STYLE.pending;
   const priority = PRIORITY_STYLE[site.priority];
   const typologyLabel =
-    SITE_TYPOLOGY_OPTIONS.find((t) => t.value === site.typology)?.label ||
+    SITE_TYPOLOGY_OPTIONS.find((opt) => opt.value === site.typology)?.label ||
     site.typology ||
     "—";
 
@@ -57,12 +51,11 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
         }}
       >
         <style>{`@keyframes slideIn { from { transform:translateX(100%); } to { transform:translateX(0); } }`}</style>
-
         <div
           style={{ height: "2px", background: status.color, flexShrink: 0 }}
         />
 
-        {/* ── HEADER ── */}
+        {/* Header */}
         <div
           style={{
             padding: "20px",
@@ -161,8 +154,6 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
               <X size={18} />
             </button>
           </div>
-
-          {/* Clients */}
           <div
             style={{
               display: "flex",
@@ -194,18 +185,17 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
           </div>
         </div>
 
-        {/* ── CLASSIFICATION ── */}
+        {/* Classification */}
         <div
           style={{
             padding: "16px 20px",
             borderBottom: "1px solid var(--border)",
           }}
         >
-          <SectionTitle>Classification</SectionTitle>
-          <InfoRow icon={null} label="Typologie" value={typologyLabel} />
+          <SectionTitle>{t("sites.drawer.classification")}</SectionTitle>
+          <InfoRow label={t("sites.drawer.typology")} value={typologyLabel} />
           <InfoRow
-            icon={null}
-            label="Configuration"
+            label={t("sites.drawer.configuration")}
             value={
               site.configuration
                 ? site.configuration.charAt(0).toUpperCase() +
@@ -214,8 +204,7 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
             }
           />
           <InfoRow
-            icon={null}
-            label="Type de site"
+            label={t("sites.drawer.siteType")}
             value={
               site.siteType
                 ? site.siteType.charAt(0).toUpperCase() + site.siteType.slice(1)
@@ -223,69 +212,73 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
             }
           />
           <InfoRow
-            icon={null}
-            label="Priorité"
+            label={t("sites.drawer.priority")}
             value={priority?.label || "—"}
           />
         </div>
 
-        {/* ── LOCALISATION ── */}
+        {/* Localisation */}
         <div
           style={{
             padding: "16px 20px",
             borderBottom: "1px solid var(--border)",
           }}
         >
-          <SectionTitle>Localisation</SectionTitle>
+          <SectionTitle>{t("sites.drawer.localisation")}</SectionTitle>
           <InfoRow
             icon={<MapPin size={13} />}
-            label="Ville"
+            label={t("sites.drawer.city")}
             value={site.city || "—"}
           />
           <InfoRow
             icon={<MapPin size={13} />}
-            label="Région"
+            label={t("sites.drawer.region")}
             value={site.region || "—"}
           />
           <InfoRow
             icon={<MapPin size={13} />}
-            label="Zone"
-            value={ZONES_LABEL[site.zone] || "—"}
+            label={t("sites.drawer.zone")}
+            value={t(`sites.zones.${site.zone}`, { defaultValue: "—" })}
           />
           <InfoRow
             icon={<MapPin size={13} />}
-            label="Adresse"
+            label={t("sites.drawer.address")}
             value={site.address || "—"}
           />
           {site.coordinates?.lat && (
             <InfoRow
               icon={<Navigation size={13} />}
-              label="GPS"
+              label={t("sites.drawer.gps")}
               value={`${site.coordinates.lat.toFixed(5)}, ${site.coordinates.lng.toFixed(5)}`}
             />
           )}
         </div>
 
-        {/* ── ACCÈS ── */}
+        {/* Accès */}
         <div
           style={{
             padding: "16px 20px",
             borderBottom: "1px solid var(--border)",
           }}
         >
-          <SectionTitle>Accès au site</SectionTitle>
+          <SectionTitle>{t("sites.drawer.access")}</SectionTitle>
           <InfoRow
-            icon={null}
-            label="Niveau"
-            value={ACCESS_LABEL[site.accessLevel] || "—"}
+            label={t("sites.drawer.accessLevel")}
+            value={t(`sites.access.${site.accessLevel}`, { defaultValue: "—" })}
           />
-          <InfoRow icon={null} label="Clés" value={site.keyLocation || "—"} />
+          <InfoRow
+            label={t("sites.drawer.keys")}
+            value={site.keyLocation || "—"}
+          />
           {site.accessNotes && (
-            <InfoRow icon={null} label="Notes" value={site.accessNotes} />
+            <InfoRow
+              label={t("sites.drawer.accessNotes")}
+              value={site.accessNotes}
+            />
           )}
         </div>
 
-        {/* ── CONTACTS ── */}
+        {/* Contacts */}
         {site.contacts?.length > 0 && (
           <div
             style={{
@@ -293,7 +286,7 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
               borderBottom: "1px solid var(--border)",
             }}
           >
-            <SectionTitle>Contacts sur site</SectionTitle>
+            <SectionTitle>{t("sites.drawer.contacts")}</SectionTitle>
             {site.contacts.map((c, i) => (
               <div
                 key={i}
@@ -345,7 +338,7 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
           </div>
         )}
 
-        {/* ── NOTES ── */}
+        {/* Notes */}
         {site.notes && (
           <div
             style={{
@@ -353,7 +346,7 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
               borderBottom: "1px solid var(--border)",
             }}
           >
-            <SectionTitle>Notes</SectionTitle>
+            <SectionTitle>{t("sites.drawer.notes")}</SectionTitle>
             <p
               style={{
                 fontSize: "12px",
@@ -367,7 +360,7 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
           </div>
         )}
 
-        {/* ── FOOTER ── */}
+        {/* Footer */}
         <div style={{ padding: "16px 20px", flexShrink: 0 }}>
           <button
             onClick={() => {
@@ -398,7 +391,7 @@ export default function SiteDrawer({ site, onClose, onEdit }) {
               (e.currentTarget.style.background = "rgba(6,182,212,0.08)")
             }
           >
-            <Edit2 size={13} /> Modifier ce site
+            <Edit2 size={13} /> {t("sites.editSite")}
           </button>
         </div>
       </div>
